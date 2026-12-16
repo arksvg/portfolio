@@ -389,9 +389,9 @@ export default function Home({ onToast }) {
             </motion.div>
           </div>
 
-          {/* 2) TOP-RIGHT: Hanging Lanyard ID Card (shifted right & dropped below header tab) */}
-          <div className="hidden lg:block lg:absolute lg:top-0 lg:right-3 xl:right-6 z-30">
-            <div className="scale-[0.64] xl:scale-[0.74] origin-top-right">
+          {/* 2) TOP-RIGHT: Hanging Lanyard ID Card (pointer-events-none wrapper avoids covering stats below) */}
+          <div className="hidden lg:block lg:absolute lg:top-0 lg:right-3 xl:right-6 z-20 pointer-events-none">
+            <div className="scale-[0.64] xl:scale-[0.74] origin-top-right pointer-events-auto">
               <LanyardBadge />
             </div>
           </div>
@@ -414,7 +414,7 @@ export default function Home({ onToast }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3, ease: EASE_OUT }}
-            className="mt-6 lg:mt-0 lg:absolute lg:bottom-[13%] lg:right-4 xl:right-8 w-full sm:w-[215px] xl:w-[240px] space-y-2.5 xl:space-y-3"
+            className="relative z-30 mt-6 lg:mt-0 lg:absolute lg:bottom-[13%] lg:right-4 xl:right-8 w-full sm:w-[215px] xl:w-[240px] space-y-2.5 xl:space-y-3"
           >
             <div className="pb-2 xl:pb-2.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
               <div className="font-display text-[26px] xl:text-[32px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] xl:w-[84px] shrink-0">
@@ -426,7 +426,7 @@ export default function Home({ onToast }) {
                   href="https://nexturn.com/about-us/#:~:text=Ratnakumar%20A"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#0284c7] dark:text-[#2ab8ff] hover:underline lowercase group"
+                  className="inline-flex items-center gap-1 text-[#0284c7] dark:text-[#2ab8ff] hover:underline lowercase group cursor-pointer"
                   title="Find Ratnakumar A on NexTurn About Us"
                 >
                   <span>www.nexturn.com</span>
