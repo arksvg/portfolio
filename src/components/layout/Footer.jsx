@@ -1,12 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Lock, Unlock } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { profile } from '../../data/resume';
-import { useProjectVisibility } from '../../context/ProjectVisibilityContext';
 
 export default function Footer() {
-  const { showClientProjects, openUnlockModal } = useProjectVisibility();
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -34,24 +31,11 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-white/50">
-          <div className="flex items-center gap-3">
+          <div>
             <span>
               <span className="text-[#d91428] dark:text-[#e6192e] font-semibold">©</span>{' '}
               {new Date().getFullYear()} {profile.name}. All rights reserved.
             </span>
-            <button
-              onClick={openUnlockModal}
-              type="button"
-              className={`p-1 rounded transition-colors inline-flex items-center justify-center cursor-pointer ${
-                showClientProjects
-                  ? 'text-[#e6192e]'
-                  : 'text-zinc-400 hover:text-zinc-700 dark:text-white/30 dark:hover:text-white/70'
-              }`}
-              aria-label="Toggle client project visibility"
-              title="Security Console"
-            >
-              {showClientProjects ? <Unlock className="w-3.5 h-3.5" /> : <Lock className="w-3.5 h-3.5" />}
-            </button>
           </div>
 
           <button

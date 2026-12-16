@@ -3,8 +3,18 @@ import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, SearchX, X } from 'lucide-react';
 import { clientProjects, coreProjects, figmaProjects } from '../data/resume';
-import { useProjectVisibility } from '../context/ProjectVisibilityContext';
 import ProjectCard from '../components/ui/ProjectCard';
+
+const HIDDEN_CLIENT_PROJECT_IDS = new Set([
+  'sams_culinary',
+  'jeeva_associates',
+  'dfs_home_bakes',
+  'an_microgreens',
+  'rubi_masala',
+  'varma_sakshi',
+  'violinist',
+  'sundaram_jewellery'
+]);
 import ProjectModal from '../components/ProjectModal';
 import useIsMobile from '../hooks/useIsMobile';
 import { PageShell, EASE_OUT } from '../components/Motion';
@@ -16,7 +26,6 @@ export default function Projects({ initialTab = 'all' }) {
   const [activeTab, setActiveTab] = useState(tabParam || initialTab);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState(null);
-  const { showClientProjects, isFreelanceProject } = useProjectVisibility();
 
   useEffect(() => {
     if (tabParam && ['all', 'client', 'core', 'design'].includes(tabParam)) {
@@ -35,9 +44,9 @@ export default function Projects({ initialTab = 'all' }) {
     }
   };
 
-  const activeClientProjects = showClientProjects
-    ? clientProjects
-    : clientProjects.filter((p) => !isFreelanceProject(p));
+  const activeClientProjects = clientProjects.filter(
+    (p) => !HIDDEN_CLIENT_PROJECT_IDS.has(p.id)
+  );
 
   const allProjects = [...activeClientProjects, ...coreProjects];
 
