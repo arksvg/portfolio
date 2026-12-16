@@ -2,19 +2,27 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { fetchGlobalUnlockState, updateGlobalUnlockState, SECRET_CODE } from '../services/cloudSync';
 import confetti from 'canvas-confetti';
 
-// Freelance/client projects that should only be visible when toggled ON
+// The 8 specific freelance/client projects that should only be visible when toggled ON
 export const HIDDEN_CLIENT_PROJECT_IDS = [
   'sams_culinary',
+  'jeeva_associates',
+  'dfs_home_bakes',
   'an_microgreens',
+  'rubi_masala',
   'varma_sakshi',
-  'violinist'
+  'violinist',
+  'sundaram_jewellery'
 ];
 
 export const HIDDEN_CLIENT_PROJECT_NAMES = [
   "Sam's Culinary Art Class",
+  "Jeeva Associates",
+  "DFS Home Bakes",
   "AN Microgreens",
+  "Rubi Masala",
   "Varma Sakshi",
-  "Violinist.in"
+  "Violinist.in",
+  "Sundaram Jewellery"
 ];
 
 export const isFreelanceProject = (project) => {
