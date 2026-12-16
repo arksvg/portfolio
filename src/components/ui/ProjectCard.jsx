@@ -22,7 +22,7 @@ export default function ProjectCard({ project, onSelect }) {
           <img
             src={project.image}
             alt={project.title || project.name}
-            className={`w-full h-full ${project.id === 'care_space' || project.objectFit === 'cover' ? 'object-cover p-0' : 'object-contain px-5 pb-4 pt-12'} transition-transform duration-500 group-hover:scale-105`}
+            className={`w-full h-full ${project.objectFit === 'cover' ? 'object-cover p-0' : 'object-contain px-5 pb-4 pt-12'} transition-transform duration-500 group-hover:scale-105`}
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />

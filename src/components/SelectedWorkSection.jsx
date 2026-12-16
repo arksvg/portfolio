@@ -73,7 +73,7 @@ function TiltWorkCard({ project, index, onSelect }) {
             project.bannerBg || 'bg-gradient-to-br from-[#1b0c0e] via-[#100607] to-[#080404]'
           }`}
         >
-          {project.id === 'nextbiller' ? (
+          {['nextbiller', 'care_space', 'reclaimz'].includes(project.id) ? (
             <div className="w-full px-5 pb-20 pt-10 flex flex-col items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.04]">
               {/* Laptop Lid & 16:10 Screen */}
               <div className="relative w-full max-w-[265px] rounded-t-[10px] bg-gradient-to-b from-zinc-800 to-zinc-950 p-[5px] pt-[8px] border border-white/20 shadow-[0_18px_38px_rgba(0,0,0,0.75)]">

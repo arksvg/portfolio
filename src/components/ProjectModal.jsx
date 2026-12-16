@@ -42,7 +42,7 @@ export default function ProjectModal({ item, project, onClose }) {
                 <img
                   src={data.image}
                   alt={data.title || data.name}
-                  className={`w-full h-full ${data.id === 'care_space' || data.objectFit === 'cover' ? 'object-cover' : 'object-contain p-6'}`}
+                  className={`w-full h-full ${data.objectFit === 'cover' ? 'object-cover' : 'object-contain p-6'}`}
                 />
                 {data.category && (
                   <div className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/15 text-xs font-medium text-zinc-100">

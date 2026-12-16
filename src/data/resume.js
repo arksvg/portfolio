@@ -503,8 +503,8 @@ export const clientProjects = [
     name: "Care Space",
     tagline: "Healthcare Web Application with Real-Time Pose Tracking",
     category: "Production Healthcare",
-    image: "https://risecxlibrary.blob.core.windows.net/clients/develop_logo_big.png",
-    objectFit: "cover",
+    image: "/assets/carespace_preview.png",
+    bannerBg: "bg-[#130d1d]",
     description: "A production healthcare application with a canvas-based visualization layer for rendering real-time pose landmarks and user interactions.",
     problem: "Healthcare interfaces needed a touch-free, real-time way to track posture and gesture for patient interaction, without sacrificing UI responsiveness.",
     features: [
@@ -524,8 +524,8 @@ export const clientProjects = [
     name: "Reclaimz",
     tagline: "Fintech Revenue Cycle & Claims Analytics Platform",
     category: "Production FinTech",
-    image: "/assets/reclaimz_logo.png",
-    bannerBg: "bg-zinc-950",
+    image: "/assets/reclaimz_preview.png",
+    bannerBg: "bg-[#0b1324]",
     description: "Enterprise fintech revenue-cycle platform delivering high-density claims analytics, financial forecasting, and interactive risk-management dashboards.",
     problem: "Financial institutions and enterprise claims teams required centralized, high-density visualization of multi-payer claims, exposure heat maps, and cash forecasting with instant multi-criteria filtering across complex datasets.",
     features: [
