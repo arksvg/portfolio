@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Eye } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motifs } from '../Motifs';
 import { EASE_OUT } from '../Motion';
 
@@ -60,38 +60,14 @@ export default function ProjectCard({ project, onSelect }) {
       ) : null}
 
       {/* Content */}
-      <div className="p-6 flex-1 flex flex-col justify-between">
+      <div onClick={() => onSelect(project)} className="p-6 flex-1 flex flex-col justify-between cursor-pointer">
         <div>
-          <div className="flex items-start justify-between gap-3">
-            <div onClick={() => onSelect(project)} className="cursor-pointer flex-1 min-w-0">
-              <h3 className="text-lg font-bold font-heading text-zinc-950 dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors line-clamp-1">
-                {project.name || project.title}
-              </h3>
-              <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-1">
-                {project.tagline || project.subtitle}
-              </p>
-            </div>
-
-            {project.link ? (
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-1.5 rounded-lg bg-[#110b0c] dark:bg-white/[0.06] border border-[#110b0c] dark:border-white/10 hover:bg-[#e6192e] text-white dark:text-zinc-300 hover:text-white hover:border-[#e6192e] transition-colors shrink-0"
-                title="Open Live Website"
-              >
-                <ArrowUpRight size={15} strokeWidth={1.75} />
-              </a>
-            ) : (
-              <button
-                onClick={() => onSelect(project)}
-                className="p-1.5 rounded-lg bg-[#110b0c] dark:bg-white/[0.06] border border-[#110b0c] dark:border-white/10 hover:bg-[#e6192e] text-white dark:text-zinc-300 hover:text-white hover:border-[#e6192e] transition-colors shrink-0 cursor-pointer"
-                title="View Case Study"
-              >
-                <Eye size={15} strokeWidth={1.75} />
-              </button>
-            )}
-          </div>
+          <h3 className="text-lg font-bold font-heading text-zinc-950 dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors line-clamp-1">
+            {project.name || project.title}
+          </h3>
+          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-1">
+            {project.tagline || project.subtitle}
+          </p>
 
           <p className="mt-3 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
             {project.description}
@@ -100,7 +76,7 @@ export default function ProjectCard({ project, onSelect }) {
 
         {/* Footer */}
         <div className="mt-5 pt-3.5 border-t border-zinc-900/[0.08] dark:border-white/[0.07] flex items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5 max-w-[78%]">
+          <div className="flex flex-wrap gap-1.5 min-w-0">
             {(project.tech || project.tags)?.slice(0, 3).map((t) => (
               <span
                 key={t}
@@ -112,10 +88,15 @@ export default function ProjectCard({ project, onSelect }) {
           </div>
 
           <button
-            onClick={() => onSelect(project)}
-            className="text-xs font-semibold text-[#d91428] dark:text-[#ffd454] hover:underline transition-colors shrink-0 cursor-pointer"
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onSelect(project);
+            }}
+            aria-label={`Open details for ${project.name || project.title}`}
+            className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-[#110b0c] dark:bg-white/10 group-hover:bg-[#e6192e] hover:bg-[#e6192e] text-white border border-[#110b0c] dark:border-white/15 group-hover:border-[#e6192e] transition-colors cursor-pointer"
           >
-            Details →
+            <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
           </button>
         </div>
       </div>

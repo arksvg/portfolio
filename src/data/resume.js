@@ -326,10 +326,6 @@ export const achievementsData = [
     description: "Honored as Second Runner Up at the Youth Action Hackathon organized by Tiruchirappalli City Corporation for engineering SakhiAI – an AI-driven smart women's mobility, safe route navigation, and community-powered safety reporting platform.",
     links: [
       {
-        label: "GitHub Repository (SakhiAI)",
-        url: "https://github.com/mohamedameen21/sakihai"
-      },
-      {
         label: "Facilitation Posters",
         url: "https://www.linkedin.com/in/arksvg/overlay/Honor/1044059680/treasury/?profileId=ACoAADFu4uYByXScY0dx5q6fLaZLXpT9EFp3LBE"
       },
@@ -556,7 +552,7 @@ export const clientProjects = [
     ],
     contribution: "Designed the reusable component structure and integrated the backend services powering authentication, authorization, and data management.",
     tech: ["Angular", "Spring Boot", "REST APIs", "MySQL", "JPA/Hibernate"],
-    link: "https://github.com/arksvg/Admin-Module-ERP-Project",
+    link: null,
     motif: "modules",
     glowColor: "rgba(168, 85, 247, 0.25)"
   },
@@ -720,8 +716,7 @@ export const coreProjects = [
     description: "Award-winning road safety and navigation optimization platform developed for the UYIR State Level Hackathon 2025.",
     tags: ["Hackathon Winner", "Web Platform", "Smart Mobility", "Full Stack"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_PRh07sQGtpubKbwH-Screenshot 2025-02-16 130604.png",
-    link: "https://github.com/arksvg/Namma-Padhai",
-    sourceType: "github",
+    link: null,
     badge: "1st Prize Champion"
   },
   {
@@ -743,8 +738,7 @@ export const coreProjects = [
     contribution: "Co-engineered the responsive React web dashboard, AI safe-routing integration, interactive map views, and civic incident reporting flows.",
     tags: ["React", "AI Safe Routing", "Civic Tech", "Hackathon Winner", "Leaflet Maps", "Tailwind CSS"],
     tech: ["React", "AI Safe Routing", "Civic Tech", "Hackathon Winner", "Leaflet Maps", "Tailwind CSS"],
-    link: "https://github.com/mohamedameen21/sakihai",
-    sourceType: "github"
+    link: null
   },
   {
     id: "nextbiller",
@@ -785,8 +779,7 @@ export const coreProjects = [
     description: "NexTurn Infrastructure provisioning tool designed to automate cloud stack creation, validation, and configuration.",
     tags: ["Cloud Infra", "Automation", "DevOps", "NexTurn"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_WBbIDkw1yac5LeZ8-Screenshot 2024-10-04 220628.png",
-    link: "https://github.com/arksvg/InfraBuilder-NT",
-    sourceType: "github"
+    link: null
   },
   {
     id: "bookstore_app",
@@ -795,8 +788,7 @@ export const coreProjects = [
     description: "Full-stack bookstore management application built with Angular frontend and Spring Boot RESTful microservices.",
     tags: ["Angular", "Spring Boot", "REST API", "Java", "SQL"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_oHK3hEuArzchN60y-Bookstore.png",
-    link: "https://github.com/arksvg/Bookstore-Application-Project",
-    sourceType: "github"
+    link: null
   },
   {
     id: "currency_converter",
@@ -816,8 +808,7 @@ export const coreProjects = [
     description: "Intelligent conversational interface and chatbot application built for seamless communication workflows.",
     tags: ["AI Chat", "Letta", "NLP", "Real-time UI"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_504kHD0nDN2RfIXm-output 2.png",
-    link: "https://github.com/arksvg/letta-chat",
-    sourceType: "github"
+    link: null
   },
   {
     id: "genai_hackathon",
@@ -826,8 +817,7 @@ export const coreProjects = [
     description: "Generative AI powered interactive chatbot developed during the GenAI Hackathon for specialized query handling.",
     tags: ["GenAI", "LLM", "Chatbot", "Hackathon"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_Q9xDLy81IB6m4dl6-NTiu.png",
-    link: "https://github.com/arksvg/GenAI-Hackathon--Web-Based-Chatbot",
-    sourceType: "github"
+    link: null
   }
 ];
 

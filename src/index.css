@@ -34,12 +34,6 @@
     scroll-behavior: smooth;
   }
 
-  @media (min-width: 1024px) and (max-width: 1600px) {
-    html {
-      zoom: 0.9;
-    }
-  }
-
   body {
     background-color: var(--bg-main);
     color: var(--text-main);

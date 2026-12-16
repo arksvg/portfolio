@@ -1,17 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, SearchX, X } from 'lucide-react';
-import { clientProjects, coreProjects } from '../data/resume';
+import { clientProjects, coreProjects, figmaProjects } from '../data/resume';
 import { useProjectVisibility } from '../context/ProjectVisibilityContext';
 import ProjectCard from '../components/ui/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
 import { PageShell, EASE_OUT } from '../components/Motion';
 
-export default function Projects() {
-  const [activeTab, setActiveTab] = useState('all');
+export default function Projects({ initialTab = 'all' }) {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get('tab');
+  const [activeTab, setActiveTab] = useState(tabParam || initialTab);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProject, setSelectedProject] = useState(null);
   const { showClientProjects, isFreelanceProject } = useProjectVisibility();
+
+  useEffect(() => {
+    if (tabParam && ['all', 'client', 'core', 'design'].includes(tabParam)) {
+      setActiveTab(tabParam);
+    } else if (initialTab && ['all', 'client', 'core', 'design'].includes(initialTab)) {
+      setActiveTab(initialTab);
+    }
+  }, [tabParam, initialTab]);
+
+  const handleTabChange = (tabId) => {
+    setActiveTab(tabId);
+    if (tabId === 'all') {
+      setSearchParams({});
+    } else {
+      setSearchParams({ tab: tabId });
+    }
+  };
 
   const activeClientProjects = showClientProjects
     ? clientProjects
@@ -19,41 +39,60 @@ export default function Projects() {
 
   const allProjects = [...activeClientProjects, ...coreProjects];
 
+  const matchesSearch = (item) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    const nameMatch = (item.name || item.title)?.toLowerCase().includes(q);
+    const taglineMatch = (item.tagline || item.subtitle)?.toLowerCase().includes(q);
+    const descMatch = item.description?.toLowerCase().includes(q);
+    const catMatch = item.category?.toLowerCase().includes(q);
+    const techMatch = (item.tech || item.tags)?.some((t) => t.toLowerCase().includes(q));
+    return nameMatch || taglineMatch || descMatch || catMatch || techMatch;
+  };
+
   const filteredProjects = allProjects.filter((p) => {
-    if (activeTab === 'client' && !activeClientProjects.some(cp => cp.id === p.id || cp.name === p.name)) return false;
-    if (activeTab === 'core' && !coreProjects.some(cp => cp.id === p.id || cp.title === p.title)) return false;
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const nameMatch = (p.name || p.title)?.toLowerCase().includes(q);
-      const taglineMatch = (p.tagline || p.subtitle)?.toLowerCase().includes(q);
-      const descMatch = p.description?.toLowerCase().includes(q);
-      const techMatch = (p.tech || p.tags)?.some(t => t.toLowerCase().includes(q));
-      return nameMatch || taglineMatch || descMatch || techMatch;
-    }
-
-    return true;
+    if (activeTab === 'client' && !activeClientProjects.some((cp) => cp.id === p.id || cp.name === p.name)) return false;
+    if (activeTab === 'core' && !coreProjects.some((cp) => cp.id === p.id || cp.title === p.title)) return false;
+    return matchesSearch(p);
   });
+
+  const filteredDesigns = figmaProjects.filter(matchesSearch);
 
   const tabs = [
     { id: 'all', label: `All (${allProjects.length})` },
     { id: 'client', label: `Production & Client (${activeClientProjects.length})` },
-    { id: 'core', label: `Hackathons & Tools (${coreProjects.length})` }
+    { id: 'core', label: `Hackathons & Tools (${coreProjects.length})` },
+    { id: 'design', label: `UI/UX Design (${figmaProjects.length})` }
   ];
+
+  const isDesignTab = activeTab === 'design';
+  const displayedItems = isDesignTab ? filteredDesigns : filteredProjects;
+  const isEmpty = displayedItems.length === 0;
 
   return (
     <PageShell className="space-y-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 pt-28 pb-16">
       {/* Header */}
       <div className="space-y-2.5">
         <div className="text-[11px] font-semibold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
-          Selected Work
+          {isDesignTab ? 'UI/UX & Product Design' : 'Selected Work'}
         </div>
         <h1 className="font-display text-4xl sm:text-6xl tracking-[2px] text-[#12090a] dark:text-white uppercase">
-          PROJECTS &amp;{' '}
-          <span className="text-[#d91428] dark:text-[#e6192e]">CLIENT WORK</span>
+          {isDesignTab ? (
+            <>
+              FIGMA PROTOTYPES &amp;{' '}
+              <span className="text-[#d91428] dark:text-[#e6192e]">UI/UX DESIGN</span>
+            </>
+          ) : (
+            <>
+              PROJECTS &amp;{' '}
+              <span className="text-[#d91428] dark:text-[#e6192e]">CLIENT WORK</span>
+            </>
+          )}
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-[#c6c6c6] max-w-2xl leading-relaxed">
-          Production healthcare and fintech platforms, modular ERP systems, client websites, and hackathon builds.
+          {isDesignTab
+            ? 'Interactive prototypes, app redesign concepts, design systems, and user flows crafted in Figma.'
+            : 'Production healthcare and fintech platforms, modular ERP systems, client websites, UI/UX case studies, and hackathon builds.'}
         </p>
       </div>
 
@@ -65,7 +104,7 @@ export default function Projects() {
             return (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
+                onClick={() => handleTabChange(tab.id)}
                 className={`relative px-3.5 py-2.5 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                   isActive
                     ? 'text-zinc-950 dark:text-white'
@@ -91,13 +130,13 @@ export default function Projects() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter by stack or keyword..."
+            placeholder={isDesignTab ? 'Filter Figma prototypes...' : 'Filter by stack or keyword...'}
             className="w-full pl-9 pr-8 py-2 text-xs rounded-lg glass-panel text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-400 focus:outline-none focus:border-[#e6192e] transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white cursor-pointer"
               aria-label="Clear search"
             >
               <X className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -106,15 +145,17 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Grid of Projects */}
-      {filteredProjects.length === 0 ? (
+      {/* Empty Search State or Cards Grid */}
+      {isEmpty ? (
         <div className="min-h-[260px] flex flex-col items-center justify-center p-8 rounded-2xl glass-panel text-center">
           <SearchX className="w-9 h-9 text-zinc-400 mb-3" strokeWidth={1.75} />
           <h3 className="font-heading font-semibold text-base text-zinc-800 dark:text-zinc-200">
-            No matching projects
+            {isDesignTab ? 'No matching UI/UX designs' : 'No matching projects'}
           </h3>
           <p className="text-xs text-zinc-500 mt-1">
-            Try searching for &quot;React&quot;, &quot;Redux&quot;, &quot;Spring Boot&quot;, or &quot;Vercel&quot;.
+            {isDesignTab
+              ? 'Try searching for "Figma", "Login", or "Redesign".'
+              : 'Try searching for "React", "Ant Design", "Spring Boot", or "Vercel".'}
           </p>
         </div>
       ) : (
@@ -122,7 +163,7 @@ export default function Projects() {
           layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {filteredProjects.map((proj) => (
+          {displayedItems.map((proj) => (
             <motion.div
               layout
               key={proj.id || proj.name || proj.title}

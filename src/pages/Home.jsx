@@ -218,11 +218,11 @@ export default function Home({ onToast }) {
       className="w-full overflow-x-clip"
     >
       {/* ================================================================== */}
-      {/* 1. HERO SECTION (Exact Reference Coordinates & Positions)          */}
+      {/* 1. HERO SECTION (Fluid Full-Viewport Cross-Device Framing)         */}
       {/* ================================================================== */}
       <section
         id="hero"
-        className="relative w-full min-h-[640px] lg:h-[100dvh] lg:min-h-[620px] lg:max-h-[860px] overflow-hidden"
+        className="relative w-full min-h-[640px] lg:h-[100svh] lg:min-h-[620px] overflow-hidden"
       >
         {/* Dark Mode: Crimson Studio Canvas + Centered Un-Zoomed Suit Portrait */}
         <div
@@ -235,12 +235,12 @@ export default function Home({ onToast }) {
         />
         <div
           aria-hidden="true"
-          className="hidden dark:lg:flex absolute inset-0 justify-center items-end pointer-events-none select-none"
+          className="hidden dark:lg:flex absolute inset-x-0 bottom-0 top-[6%] justify-center items-end pointer-events-none select-none"
         >
           <img
             src="/assets/figma/hero_suit_bg.jpg"
             alt=""
-            className="h-full w-auto max-w-none object-contain object-bottom"
+            className="h-full max-h-[860px] w-auto max-w-none object-contain object-bottom"
             style={{
               maskImage: 'radial-gradient(ellipse 64% 84% at 50% 56%, black 44%, transparent 86%)',
               WebkitMaskImage: 'radial-gradient(ellipse 64% 84% at 50% 56%, black 44%, transparent 86%)'
@@ -275,11 +275,12 @@ export default function Home({ onToast }) {
             WebkitMaskImage: 'radial-gradient(ellipse 75% 70% at 50% 45%, black 20%, transparent 80%)'
           }}
         />
+        {/* Light Mode Framing Portrait */}
         <div
           aria-hidden="true"
-          className="dark:hidden hidden lg:flex absolute inset-x-0 bottom-20 top-20 justify-center items-center pointer-events-none select-none"
+          className="dark:hidden hidden lg:flex absolute inset-x-0 bottom-[76px] top-[72px] justify-center items-center pointer-events-none select-none"
         >
-          <div className="relative w-[330px] xl:w-[385px] h-[395px] xl:h-[455px] rounded-[26px] p-1.5 bg-white/95 shadow-[0_28px_70px_-14px_rgba(17,11,12,0.22),0_0_0_1px_rgba(17,11,12,0.08)]">
+          <div className="relative w-[clamp(300px,24vw,390px)] h-[min(56vh,460px)] rounded-[26px] p-1.5 bg-white/95 shadow-[0_28px_70px_-14px_rgba(17,11,12,0.22),0_0_0_1px_rgba(17,11,12,0.08)]">
             <div className="w-full h-full rounded-[20px] overflow-hidden">
               <img
                 src="/assets/figma/hero_suit_bg.jpg"
@@ -298,16 +299,16 @@ export default function Home({ onToast }) {
         />
 
         {/* Desktop & Mobile Hero Container */}
-        <div className="relative z-20 w-full max-w-[1440px] mx-auto h-full px-6 sm:px-10 lg:px-14 pt-24 pb-24 lg:pt-0 lg:pb-0">
-          {/* 1) LEFT ZONE: vertically upper-centered matching reference */}
-          <div className="lg:absolute lg:left-10 xl:left-14 lg:top-[22%] lg:w-[34%] xl:w-[33%] lg:max-w-[445px] space-y-3 xl:space-y-4 text-left">
+        <div className="relative z-20 w-full max-w-[1520px] mx-auto h-full px-6 sm:px-10 lg:px-[clamp(2rem,3.5vw,3.5rem)] pt-24 pb-24 lg:pt-[70px] lg:pb-[74px] lg:flex lg:items-center">
+          {/* 1) LEFT ZONE: fluid proportions & safe clearance on all laptop screens */}
+          <div className="w-full lg:w-[clamp(340px,33vw,450px)] space-y-3 xl:space-y-4 text-left lg:-mt-4">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_OUT }}
               className="flex items-center gap-2.5"
             >
-              <span className="font-script text-[28px] sm:text-[32px] xl:text-[36px] leading-none text-[#12090a] dark:text-white">
+              <span className="font-script text-[28px] sm:text-[32px] lg:text-[clamp(1.75rem,2.2vw,2.25rem)] leading-none text-[#12090a] dark:text-white">
                 Hello, I&apos;m
               </span>
               <motion.img
@@ -320,7 +321,7 @@ export default function Home({ onToast }) {
               />
             </motion.div>
 
-            <h1 className="font-display text-[38px] sm:text-[50px] lg:text-[42px] xl:text-[54px] leading-[0.94] tracking-[1.2px] sm:tracking-[1.8px] text-[#12090a] dark:text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] whitespace-nowrap">
+            <h1 className="font-display text-[38px] sm:text-[50px] lg:text-[clamp(2.5rem,3.6vw,3.55rem)] leading-[0.94] tracking-[1.2px] sm:tracking-[1.8px] text-[#12090a] dark:text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] whitespace-nowrap">
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -336,7 +337,7 @@ export default function Home({ onToast }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT }}
-              className="font-heading font-bold text-[#b45309] dark:text-[#ffd454] text-[10.5px] sm:text-[12px] xl:text-[13px] tracking-[1.4px] xl:tracking-[1.6px] uppercase leading-[19px] xl:leading-[21px]"
+              className="font-heading font-bold text-[#b45309] dark:text-[#ffd454] text-[10.5px] sm:text-[12px] lg:text-[clamp(0.7rem,0.85vw,0.82rem)] tracking-[1.4px] xl:tracking-[1.6px] uppercase leading-[19px] xl:leading-[21px]"
             >
               <p>Associate Cloud Engineer III</p>
             </motion.div>
@@ -345,7 +346,7 @@ export default function Home({ onToast }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
-              className="font-heading font-normal text-zinc-700 dark:text-[#d4d4d4] text-[12px] sm:text-[13px] xl:text-[13.5px] leading-[19px] xl:leading-[20.5px] max-w-[390px] xl:max-w-[420px]"
+              className="font-heading font-normal text-zinc-700 dark:text-[#d4d4d4] text-[12px] sm:text-[13px] lg:text-[clamp(0.76rem,0.9vw,0.85rem)] leading-[19px] xl:leading-[21px] max-w-[420px]"
             >
               {profile.summary}
             </motion.p>
@@ -397,19 +398,19 @@ export default function Home({ onToast }) {
             </motion.div>
           </div>
 
-          {/* 2) TOP-RIGHT: Hanging Lanyard ID Card (pointer-events-none wrapper avoids covering stats below) */}
-          <div className="hidden lg:block lg:absolute lg:top-0 lg:right-3 xl:right-6 z-20 pointer-events-none">
-            <div className="scale-[0.64] xl:scale-[0.74] origin-top-right pointer-events-auto">
+          {/* 2) TOP-RIGHT: Hanging Lanyard ID Card */}
+          <div className="hidden lg:block lg:absolute lg:top-0 lg:right-[clamp(0.75rem,2.4vw,2.25rem)] z-20 pointer-events-none">
+            <div className="scale-[0.60] xl:scale-[0.68] 2xl:scale-[0.75] origin-top-right pointer-events-auto">
               <LanyardBadge />
             </div>
           </div>
 
-          {/* 3) MID-RIGHT QUOTE BOX: crisp black box with white text in both modes */}
+          {/* 3) MID-RIGHT QUOTE BOX: crisp black box with white text, fluid spacing across Windows & Mac */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT }}
-            className="mt-6 lg:mt-0 lg:absolute lg:top-[34%] xl:top-[35%] lg:right-[230px] xl:right-[275px] 2xl:right-[310px] lg:w-[195px] xl:w-[225px] rounded-[13px] p-3.5 xl:p-4 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] bg-[#110b0c]/92 dark:bg-black/68 border border-zinc-800/80 dark:border-white/[0.15] shadow-[0_14px_34px_-10px_rgba(17,11,12,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]"
+            className="mt-6 lg:mt-0 lg:absolute lg:top-[35%] lg:right-[clamp(185px,18vw,275px)] lg:w-[clamp(190px,15.5vw,230px)] rounded-[13px] p-3.5 xl:p-4 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] bg-[#110b0c]/92 dark:bg-black/68 border border-zinc-800/80 dark:border-white/[0.15] shadow-[0_14px_34px_-10px_rgba(17,11,12,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]"
           >
             <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
             <p className="font-heading text-[11px] xl:text-[12px] leading-[17px] xl:leading-[18.5px] text-white/90 dark:text-white/80">
@@ -417,12 +418,12 @@ export default function Home({ onToast }) {
             </p>
           </motion.div>
 
-          {/* 4) BOTTOM-RIGHT: Stacked Vertical 3-Row Gold Stats directly below ID card */}
+          {/* 4) BOTTOM-RIGHT: Stacked Vertical 3-Row Gold Stats aligned cleanly above dock clearance */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3, ease: EASE_OUT }}
-            className="relative z-30 mt-6 lg:mt-0 lg:absolute lg:bottom-[13%] lg:right-4 xl:right-8 w-full sm:w-[215px] xl:w-[240px] space-y-2.5 xl:space-y-3"
+            className="relative z-30 mt-6 lg:mt-0 lg:absolute lg:bottom-[max(4.5rem,10vh)] lg:right-[clamp(1rem,2.5vw,2.5rem)] w-full sm:w-[215px] lg:w-[clamp(210px,16.5vw,245px)] space-y-2.5 xl:space-y-3"
           >
             <div className="pb-2 xl:pb-2.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
               <div className="font-display text-[26px] xl:text-[32px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] xl:w-[84px] shrink-0">
@@ -456,8 +457,9 @@ export default function Home({ onToast }) {
               <div className="font-display text-[24px] xl:text-[28px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] xl:w-[84px] shrink-0">
                 B.TECH
               </div>
-              <div className="font-heading font-semibold text-[11px] xl:text-[12px] leading-[15.5px] text-zinc-700 dark:text-white/90">
-                8.98 CGPA • Fullstack &amp; Cloud
+              <div className="font-heading text-[11px] xl:text-[12px] leading-[15.5px] text-zinc-700 dark:text-white/90">
+                <div className="font-semibold">Information Technology</div>
+                <div className="text-zinc-500 dark:text-white/70 font-medium">8.98 CGPA</div>
               </div>
             </div>
           </motion.div>
@@ -488,10 +490,10 @@ export default function Home({ onToast }) {
                 key={step.title}
                 variants={staggerItem}
                 whileHover={{ y: -6, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                className="glass-surface rounded-[16px] p-7 min-h-[255px] flex flex-col justify-between group"
+                className="glass-panel rounded-[16px] p-7 min-h-[255px] flex flex-col justify-between"
               >
-                <div className="w-12 h-12 rounded-xl border border-zinc-900/10 dark:border-white/10 bg-zinc-900/[0.03] dark:bg-white/[0.03] flex items-center justify-center text-zinc-800 dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] group-hover:border-[#e6192e]/60 transition-colors">
-                  <Icon className="w-6 h-6" strokeWidth={1.6} />
+                <div className="flex items-center text-zinc-800 dark:text-white">
+                  <Icon className="w-7 h-7" strokeWidth={1.6} />
                 </div>
 
                 <div className="mt-6 space-y-3">
@@ -544,17 +546,17 @@ export default function Home({ onToast }) {
                 key={pillar.title}
                 variants={staggerItem}
                 whileHover={{ y: -6, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                className="glass-surface rounded-[16px] p-7 min-h-[255px] flex flex-col justify-between group"
+                className="glass-panel rounded-[16px] p-7 min-h-[255px] flex flex-col justify-between"
               >
-                <div className="w-12 h-12 rounded-xl border border-zinc-900/10 dark:border-white/10 bg-zinc-900/[0.03] dark:bg-white/[0.03] flex items-center justify-center text-zinc-800 dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] group-hover:border-[#e6192e]/60 transition-colors">
-                  <Icon className="w-6 h-6" strokeWidth={1.6} />
+                <div className="flex items-center text-zinc-800 dark:text-white">
+                  <Icon className="w-7 h-7" strokeWidth={1.6} />
                 </div>
 
                 <div className="mt-5 space-y-3">
                   <h3 className="font-heading font-bold text-[15px] tracking-[1.8px] uppercase text-[#12090a] dark:text-white">
                     {pillar.title}
                   </h3>
-                  <ul className="space-y-1.5 list-disc pl-4 font-heading text-[14.5px] leading-[24px] text-zinc-600 dark:text-white/65">
+                  <ul className="space-y-1.5 font-heading text-[14.5px] leading-[24px] text-zinc-600 dark:text-white/65">
                     {pillar.bullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}
@@ -611,20 +613,20 @@ export default function Home({ onToast }) {
                   />
                 </div>
 
-                <h3 className="font-heading font-bold text-[15.5px] tracking-[1.2px] uppercase text-[#12090a] dark:text-white leading-snug line-clamp-2 group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors">
+                <h3 className="font-heading font-bold text-[15.5px] tracking-[1.2px] uppercase text-[#12090a] dark:text-white leading-snug line-clamp-2">
                   {item.title}
                 </h3>
               </div>
 
               <div className="pt-3 border-t border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-between gap-2">
-                <div className="font-heading font-semibold text-[13px] text-zinc-500 dark:text-[#a7a7a7] group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors flex items-center gap-1.5 min-w-0 truncate">
+                <div className="font-heading font-semibold text-[13px] text-zinc-500 dark:text-[#a7a7a7] group-hover:text-[#d97706] dark:group-hover:text-[#ffd454] transition-colors flex items-center gap-1.5 min-w-0 truncate">
                   <span className="truncate">{item.issuer}</span>
                   <span>•</span>
                   <span className="font-bold shrink-0">{item.year}</span>
                 </div>
 
-                <span className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-[#110b0c] dark:bg-white/10 group-hover:bg-[#e6192e] text-white border border-[#110b0c] dark:border-white/15 group-hover:border-[#e6192e] transition-all duration-300">
-                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.2} />
+                <span className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-[#110b0c] dark:bg-white/10 group-hover:bg-[#e6192e] text-white border border-[#110b0c] dark:border-white/15 group-hover:border-[#e6192e] transition-colors duration-300">
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
                 </span>
               </div>
             </motion.div>
@@ -765,8 +767,8 @@ export default function Home({ onToast }) {
             {/* Right 3 Cols: Showcase Preview Card */}
             <div className="lg:col-span-3">
               <Link
-                to="/experience"
-                aria-label="Explore Experience and Engineering Journey"
+                to="/about"
+                aria-label="Explore About and Engineering Journey"
                 className="block relative h-[220px] rounded-[13px] bg-[#06112b] border border-zinc-900/15 dark:border-blue-400/20 hover:border-[#ffd454] overflow-hidden group transition-all shadow-lg"
               >
                 <img

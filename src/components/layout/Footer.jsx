@@ -26,10 +26,9 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center gap-5 text-xs font-heading uppercase tracking-wider">
             <Link to="/" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">Overview</Link>
+            <Link to="/about" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">About</Link>
             <Link to="/projects" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">Projects</Link>
-            <Link to="/experience" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">Experience</Link>
-            <Link to="/achievements" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">Awards</Link>
-            <Link to="/design" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">UI/UX Design</Link>
+            <Link to="/achievements" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">Achievements</Link>
             <Link to="/contact" className="hover:text-[#e6192e] dark:hover:text-[#ffd454] transition-colors">Contact</Link>
           </div>
         </div>

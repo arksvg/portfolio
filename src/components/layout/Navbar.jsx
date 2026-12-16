@@ -43,18 +43,24 @@ export default function Navbar() {
 
   const navItems = [
     { label: 'Home', type: 'scroll', target: 'hero', route: '/' },
+    { label: 'About', type: 'route', route: '/about' },
     { label: 'Projects', type: 'route', route: '/projects', scrollId: 'projects' },
-    { label: 'Experience', type: 'route', route: '/experience' },
     { label: 'How AI Works', type: 'scroll', target: 'ai-works', route: '/', hidden: true },
-    { label: 'Awards', type: 'route', route: '/achievements', scrollId: 'achievements' },
-    { label: 'UI/UX Design', type: 'route', route: '/design' },
+    { label: 'Achievements', type: 'route', route: '/achievements', scrollId: 'achievements' },
     { label: 'Contact', type: 'route', route: '/contact' }
   ].filter((item) => !item.hidden);
 
-  const isItemActive = (item) =>
-    item.type === 'route'
+  const isItemActive = (item) => {
+    if (item.route === '/about') {
+      return location.pathname === '/about' || location.pathname === '/experience';
+    }
+    if (item.route === '/projects') {
+      return location.pathname === '/projects' || location.pathname === '/design';
+    }
+    return item.type === 'route'
       ? location.pathname === item.route
       : location.pathname === '/' && item.target === 'hero';
+  };
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -101,7 +107,7 @@ export default function Navbar() {
           }}
           className="flex items-center gap-2.5 shrink-0 group"
         >
-          <div className="relative w-[28px] h-[28px] rounded-full overflow-hidden border border-[#e6192e]/75 group-hover:border-[#ffd454] shadow-[0_2px_10px_rgba(230,25,46,0.28)] bg-[#2b080d] transition-colors shrink-0">
+          <div className="relative w-[28px] h-[28px] rounded-full overflow-hidden bg-[#2b080d] shrink-0">
             <img
               src="/assets/header-avatar.png"
               alt={profile.name}
@@ -129,20 +135,13 @@ export default function Navbar() {
                   key={item.label}
                   type="button"
                   onClick={() => handleItemClick(item)}
-                  className={`relative py-1.5 cursor-pointer font-heading font-semibold text-[11.5px] tracking-[0.05em] uppercase whitespace-nowrap transition-colors ${
+                  className={`relative py-1.5 cursor-pointer font-heading text-[11.5px] tracking-[0.05em] uppercase whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-[#b45309] dark:text-[#ffd454]'
-                      : 'text-zinc-600 dark:text-[#f6f6f6]/80 hover:text-[#b45309] dark:hover:text-[#ffd454]'
+                      ? 'font-bold text-zinc-950 dark:text-white'
+                      : 'font-medium text-zinc-500 dark:text-[#f6f6f6]/65 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="navbar-active-underline"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-[#b45309] dark:bg-[#ffd454] shadow-[0_0_10px_rgba(180,83,9,0.35)] dark:shadow-[0_0_12px_rgba(255,212,84,0.75)]"
-                    />
-                  )}
                 </button>
               );
             })}
@@ -217,10 +216,10 @@ export default function Navbar() {
                   key={item.label}
                   type="button"
                   onClick={() => handleItemClick(item)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl font-heading font-semibold text-xs uppercase tracking-[0.08em] transition-colors flex items-center justify-between ${
+                  className={`w-full text-left px-3.5 py-2.5 rounded-xl font-heading text-xs uppercase tracking-[0.08em] transition-colors flex items-center justify-between ${
                     isActive
-                      ? 'bg-amber-500/12 text-[#b45309] dark:text-[#ffd454] border border-amber-500/35 dark:border-[#ffd454]/45'
-                      : 'text-zinc-700 dark:text-white/80 hover:bg-zinc-900/5 dark:hover:bg-white/5 hover:text-zinc-950 dark:hover:text-white'
+                      ? 'font-bold bg-zinc-900/6 dark:bg-white/10 text-zinc-950 dark:text-white'
+                      : 'font-medium text-zinc-600 dark:text-white/70 hover:bg-zinc-900/5 dark:hover:bg-white/5 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>

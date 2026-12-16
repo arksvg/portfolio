@@ -7,6 +7,8 @@ import { EASE_OUT } from './Motion';
 export default function ProjectModal({ item, project, onClose }) {
   const data = item || project;
   const MotifComponent = data?.motif ? motifs[data.motif] : null;
+  const rawExternal = data?.href || data?.link;
+  const hostedLink = rawExternal && !/github\.com/i.test(rawExternal) ? rawExternal : null;
 
   return (
     <AnimatePresence>
@@ -179,9 +181,9 @@ export default function ProjectModal({ item, project, onClose }) {
                 Close
               </button>
 
-              {(data.href || data.link) && (
+              {hostedLink && (
                 <a
-                  href={data.href || data.link}
+                  href={hostedLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#e6192e] hover:bg-[#ff1e1e] text-white text-xs font-semibold shadow-[0_6px_20px_-6px_rgba(230,25,46,0.55)] transition-colors"

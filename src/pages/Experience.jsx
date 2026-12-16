@@ -99,7 +99,7 @@ export default function Experience() {
       {/* Page Header */}
       <div className="space-y-2.5">
         <div className="text-[11px] font-semibold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
-          Career Timeline
+          About Me
         </div>
         <h1 className="font-display text-4xl sm:text-6xl tracking-[2px] text-[#12090a] dark:text-white uppercase">
           {SHOW_ACADEMIC_EXPERIENCE ? (

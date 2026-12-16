@@ -12,7 +12,6 @@ import { ThemeProvider } from './context/ThemeContext';
 
 import Home from './pages/Home';
 import Projects from './pages/Projects';
-import Design from './pages/Design';
 import Experience from './pages/Experience';
 import Achievements from './pages/Achievements';
 import Contact from './pages/Contact';
@@ -46,7 +45,8 @@ export default function App() {
                   <Routes location={location} key={location.pathname}>
                     <Route path="/" element={<Home onToast={showToast} />} />
                     <Route path="/projects" element={<Projects onToast={showToast} />} />
-                    <Route path="/design" element={<Design onToast={showToast} />} />
+                    <Route path="/design" element={<Projects initialTab="design" onToast={showToast} />} />
+                    <Route path="/about" element={<Experience onToast={showToast} />} />
                     <Route path="/experience" element={<Experience onToast={showToast} />} />
                     <Route path="/achievements" element={<Achievements onToast={showToast} />} />
                     <Route path="/contact" element={<Contact onToast={showToast} />} />
