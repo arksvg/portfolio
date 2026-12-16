@@ -561,6 +561,28 @@ export const clientProjects = [
     glowColor: "rgba(168, 85, 247, 0.25)"
   },
   {
+    id: "nexus_2027",
+    name: "NexTurn NEXUS 2027",
+    tagline: "Responsive Sports Day & Gala Night Event Portal",
+    category: "Live Event Web",
+    badge: "Live @ NexTurn",
+    image: "/assets/nexus_preview.png",
+    bannerBg: "bg-[#0e0b0d]",
+    description: "Responsive event web application built with React, Ant Design (AntD), Vite, and JavaScript for NexTurn's Nexus 2027 Sports Day & Gala Night at Ramoji Film City, Hyderabad.",
+    problem: "Teams needed a single responsive destination across mobile and desktop to view the 2-3 January 2027 schedule, live countdown, travel guidelines, event captains, venue maps, and photo gallery.",
+    features: [
+      "Fully responsive desktop and mobile experience built with React, Ant Design, Vite, and JavaScript",
+      "Real-time event countdown timer and Sports Day + Gala Night showcase views",
+      "Dedicated navigation for Schedule, Travel Guidelines, Event Captains, Gallery, Venue & Maps, and Info",
+      "Light/dark theme toggle and adaptive mobile drawer navigation"
+    ],
+    contribution: "Designed and engineered the responsive frontend experience with React, Ant Design (AntD), Vite, and JavaScript.",
+    tech: ["React", "Ant Design", "Vite", "JavaScript", "Responsive UI"],
+    link: "https://nexus.nexturn.com/",
+    motif: "corporate",
+    glowColor: "rgba(249, 115, 22, 0.25)"
+  },
+  {
     id: "sams_culinary",
     name: "Sam's Culinary Art Class",
     tagline: "Culinary Academy & Workshop Platform",
