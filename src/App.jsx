@@ -1,10 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { MotionConfig, AnimatePresence } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import FloatingDock from './components/layout/FloatingDock';
+import Preloader from './components/Preloader';
 import Toast from './components/Toast';
 import SecurityConsoleModal from './components/SecurityConsoleModal';
 import { ProjectVisibilityProvider } from './context/ProjectVisibilityContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 import Home from './pages/Home';
 import Projects from './pages/Projects';
@@ -21,11 +25,6 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
-  useEffect(() => {
-    document.documentElement.classList.add('dark');
-    document.documentElement.classList.remove('light');
-  }, []);
-
   const showToast = (toastData) => {
     setToast(toastData);
     setTimeout(() => {
@@ -34,36 +33,37 @@ export default function App() {
   };
 
   return (
-    <ProjectVisibilityProvider>
-      <div className="min-h-screen bg-ambient bg-dot-pattern flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
-        {/* Top Floating Navbar with Router Links */}
-        <Navbar />
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ProjectVisibilityProvider>
+          <Preloader />
+          <div className="min-h-screen bg-[#f7f6f5] dark:bg-[#0a0404] bg-ambient text-[#110b0c] dark:text-white relative flex flex-col justify-between selection:bg-[#e6192e] selection:text-white transition-colors duration-300">
+            <div className="relative z-10 flex flex-col min-h-screen justify-between">
+              <Navbar />
 
-        {/* Main Routed Page Content */}
-        <main className="flex-1 w-full">
-          <Routes>
-            <Route path="/" element={<Home onToast={showToast} />} />
-            <Route path="/projects" element={<Projects onToast={showToast} />} />
-            <Route path="/design" element={<Design onToast={showToast} />} />
-            <Route path="/experience" element={<Experience onToast={showToast} />} />
-            <Route path="/achievements" element={<Achievements onToast={showToast} />} />
-            <Route path="/contact" element={<Contact onToast={showToast} />} />
-            <Route path="*" element={<Home onToast={showToast} />} />
-          </Routes>
-        </main>
+              <main className="flex-1 w-full">
+                <AnimatePresence mode="wait">
+                  <Routes location={location} key={location.pathname}>
+                    <Route path="/" element={<Home onToast={showToast} />} />
+                    <Route path="/projects" element={<Projects onToast={showToast} />} />
+                    <Route path="/design" element={<Design onToast={showToast} />} />
+                    <Route path="/experience" element={<Experience onToast={showToast} />} />
+                    <Route path="/achievements" element={<Achievements onToast={showToast} />} />
+                    <Route path="/contact" element={<Contact onToast={showToast} />} />
+                    <Route path="*" element={<Home onToast={showToast} />} />
+                  </Routes>
+                </AnimatePresence>
+              </main>
 
-        {/* Footer Layout */}
-        <Footer onToast={showToast} />
+              <Footer />
+              <FloatingDock />
+            </div>
 
-        {/* Security Console Terminal Modal for Global Unlock */}
-        <SecurityConsoleModal onToast={showToast} />
-
-        {/* Toast Notification */}
-        <Toast
-          toast={toast}
-          onClose={() => setToast(null)}
-        />
-      </div>
-    </ProjectVisibilityProvider>
+            <SecurityConsoleModal onToast={showToast} />
+            <Toast toast={toast} onClose={() => setToast(null)} />
+          </div>
+        </ProjectVisibilityProvider>
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

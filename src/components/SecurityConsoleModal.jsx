@@ -89,24 +89,22 @@ export default function SecurityConsoleModal({ onToast }) {
         if (e.target === e.currentTarget) closeUnlockModal();
       }}
     >
-      <div 
-        className="relative w-full max-w-sm rounded-2xl bg-zinc-950 border border-zinc-800 shadow-2xl overflow-hidden text-zinc-200"
+      <div
+        className="relative w-full max-w-sm rounded-2xl glass-panel shadow-2xl overflow-hidden text-zinc-900 dark:text-zinc-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800/80 bg-zinc-900/60">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-900/[0.08] dark:border-white/[0.08]">
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-            <span className="ml-1 text-xs font-medium text-zinc-400">
+            <span className="w-2 h-2 rounded-full bg-[#e6192e]" />
+            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
               {showClientProjects ? 'Lock Showcase' : 'Unlock Showcase'}
             </span>
           </div>
 
           <button
             onClick={closeUnlockModal}
-            className="p-1 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+            className="p-1 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -115,18 +113,14 @@ export default function SecurityConsoleModal({ onToast }) {
         {/* Content */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           <div className="flex items-center gap-3">
-            <div className={`p-2.5 rounded-xl ${
-              showClientProjects 
-                ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' 
-                : 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
-            }`}>
+            <div className="p-2.5 rounded-xl glass-crimson text-[#e6192e]">
               {showClientProjects ? <Lock className="w-5 h-5" /> : <Unlock className="w-5 h-5" />}
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-white">
+              <h3 className="text-sm font-semibold text-zinc-950 dark:text-white">
                 {showClientProjects ? 'Lock Client Showcase' : 'Unlock Client Showcase'}
               </h3>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
                 {showClientProjects 
                   ? 'Enter password to lock globally' 
                   : 'Enter password to unlock globally'}
@@ -147,12 +141,12 @@ export default function SecurityConsoleModal({ onToast }) {
                 }}
                 disabled={isSyncing || status === 'success'}
                 placeholder="Enter password..."
-                className={`w-full px-3.5 py-2.5 pr-10 rounded-xl bg-zinc-900 border text-sm transition-colors outline-none ${
+                className={`w-full px-3.5 py-2.5 pr-10 rounded-xl bg-white/85 dark:bg-[#0a0404]/90 border text-sm transition-colors outline-none ${
                   status === 'error'
-                    ? 'border-rose-500/70 text-rose-200 focus:ring-1 focus:ring-rose-500/40'
+                    ? 'border-rose-500/70 text-rose-700 dark:text-rose-200 focus:ring-1 focus:ring-rose-500/40'
                     : status === 'success'
-                    ? 'border-emerald-500/70 text-emerald-200'
-                    : 'border-zinc-700/70 text-white focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30'
+                    ? 'border-emerald-500/70 text-emerald-700 dark:text-emerald-200'
+                    : 'border-zinc-900/15 dark:border-white/10 text-zinc-950 dark:text-white focus:border-[#e6192e] focus:ring-1 focus:ring-[#e6192e]/30'
                 }`}
                 autoComplete="off"
               />
@@ -160,7 +154,7 @@ export default function SecurityConsoleModal({ onToast }) {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors"
               >
                 {showPassword ? (
                   <EyeOff className="w-4 h-4" />
@@ -171,7 +165,7 @@ export default function SecurityConsoleModal({ onToast }) {
             </div>
 
             {errorMessage && (
-              <div className="text-xs text-rose-400 flex items-center gap-1.5 pt-1 animate-in fade-in">
+              <div className="text-xs text-rose-500 dark:text-rose-400 flex items-center gap-1.5 pt-1 animate-in fade-in">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -184,7 +178,7 @@ export default function SecurityConsoleModal({ onToast }) {
               type="button"
               onClick={closeUnlockModal}
               disabled={isSyncing}
-              className="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs border border-zinc-800 transition-colors"
+              className="px-3.5 py-2 rounded-xl glass-chip text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white text-xs transition-colors"
             >
               Cancel
             </button>
@@ -192,13 +186,7 @@ export default function SecurityConsoleModal({ onToast }) {
             <button
               type="submit"
               disabled={!inputCode || isSyncing || status === 'success'}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md transition-all ${
-                status === 'success'
-                  ? 'bg-emerald-600 text-white'
-                  : showClientProjects
-                  ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                  : 'bg-indigo-600 hover:bg-indigo-500 text-white'
-              } disabled:opacity-50 disabled:cursor-not-allowed`}
+              className="px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-[#e6192e] hover:bg-[#ff1e1e] text-white shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSyncing ? (
                 <>

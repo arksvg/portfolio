@@ -8,8 +8,8 @@ export const profile = {
   location: "Tamil Nadu, India",
   headline: "Associate Cloud Engineer III @ NexTurn | Fullstack Developer (React + Java with Spring Boot)",
   experienceYears: "3+ Years",
-  summary: "Associate Cloud Engineer III with 3+ years of overall experience building scalable and high-performance web applications using React, TypeScript, Java, and Spring Boot. Skilled in architecting intuitive user interfaces, optimizing rendering performance, and developing resilient RESTful microservices. Proficient in modern cloud workflows with GitHub Actions and Agile methodologies, with an unrelenting focus on performance, scalability, and seamless user experience.",
-  bio: "Associate Cloud Engineer III and Fullstack Developer specializing in React, TypeScript, Java, and Spring Boot. Building scalable cloud web architectures, AI gesture-tracking healthcare platforms, and high-performance microservices.",
+  summary: "Associate Cloud Engineer III with 3+ years of experience building web applications and microservices with React, TypeScript, Java, and Spring Boot. Focused on frontend performance, clean component architecture, RESTful API design, and automated CI/CD workflows.",
+  bio: "Associate Cloud Engineer III and Fullstack Engineer specializing in React, TypeScript, Java, and Spring Boot — building healthcare platforms, fintech analytics dashboards, and cloud microservices.",
   avatar: "/assets/profile_photo.jpg",
   contact: {
     email: "arksvg@gmail.com",
@@ -61,6 +61,7 @@ export const professionalExperience = [
     startDate: "2022-09-01",
     endDate: null, // Present
     logo: "/assets/logos/nexturn_logo.png",
+    logoBg: "bg-black",
     positions: [
       {
         id: "nexturn_ace3",
@@ -596,7 +597,7 @@ export const clientProjects = [
     name: "DFS Home Bakes",
     tagline: "Artisan Bakery & Custom Cake Web Store",
     category: "Live Client Site",
-    description: "Delightful custom cake showcase and bakery ordering platform with rich dessert menus and direct WhatsApp ordering.",
+    description: "Custom cake showcase and bakery ordering platform with dessert menus and direct WhatsApp ordering.",
     features: [
       "Visual custom cake and pastry flavor menu",
       "One-click WhatsApp order generation with prefilled items",
@@ -612,7 +613,7 @@ export const clientProjects = [
     name: "AN Microgreens",
     tagline: "Organic Superfoods & Urban Farming Portal",
     category: "Live Client Site",
-    description: "Modern AgriTech and organic superfoods storefront promoting fresh microgreens cultivation and harvest subscriptions.",
+    description: "AgriTech storefront for fresh microgreens cultivation and direct harvest subscriptions.",
     features: [
       "Nutritional breakdown and superfood health guides",
       "Direct harvest-to-table delivery order inquiry",
@@ -628,7 +629,7 @@ export const clientProjects = [
     name: "Rubi Masala",
     tagline: "Authentic Traditional Spice Blends",
     category: "Live Client Site",
-    description: "Vibrant food brand showcase highlighting authentic spice formulations and bulk distributor networks.",
+    description: "Food brand showcase highlighting traditional spice blends and wholesale distributor networks.",
     features: [
       "Product range breakdown with ingredient authenticity certification",
       "Wholesale and retail distributor contact portal",
@@ -676,7 +677,7 @@ export const clientProjects = [
     name: "Sundaram Jewellery",
     tagline: "Luxury Gold & Diamond Collection Storefront",
     category: "Live Client Site",
-    description: "Exquisite luxury jewellery storefront featuring bridal ornaments, daily gold rate tickers, and showroom guidance.",
+    description: "Jewellery storefront featuring bridal collections, daily gold rate updates, and showroom guidance.",
     features: [
       "Daily gold and silver market rate updates",
       "High-resolution bridal and festive jewelry catalog",
@@ -814,7 +815,7 @@ export const figmaProjects = [
     title: "Web Chat Design Prototype",
     subtitle: "Interactive UI/UX Case Study",
     category: "UI/UX Prototype",
-    description: "Modern desktop & web conversational interface featuring intuitive messaging flows, clean hierarchy, and user status indicators.",
+    description: "Desktop and web messaging interface featuring clean conversation threads, presence indicators, and structured layout hierarchy.",
     tags: ["Figma Prototype", "Chat UI", "UX Case Study", "Design System"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_CBStYAVEDj4sDTjW-1 Web.png",
     link: "https://www.figma.com/proto/vofmNpuEcaO0hg2nhbnCpb/Ratnakumar-A?page-id=1%3A11&type=design&node-id=1-11&viewport=-1430%2C148%2C0.23&t=LsrQBWkL4YADFRyD-1&scaling=scale-down&starting-point-node-id=415%3A337&mode=design"
@@ -824,7 +825,7 @@ export const figmaProjects = [
     title: "Spotify Prototype : Redesign",
     subtitle: "Audio Streaming Mobile Experience",
     category: "App Redesign",
-    description: "Elevated Spotify mobile player experience with streamlined queue controls and high-impact visual aesthetics.",
+    description: "Spotify mobile player concept with streamlined queue controls and a focused playback view.",
     tags: ["Figma", "Spotify Redesign", "Mobile UX", "Micro-interactions"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_CfSYL7BZRB5vrjKi-Spotify.png",
     link: "https://www.figma.com/proto/vofmNpuEcaO0hg2nhbnCpb/Ratnakumar-A?page-id=1%3A4&type=design&node-id=51-3&viewport=181%2C-1102%2C0.35&t=pbPEOugwVIqxXGXP-1&scaling=scale-down&starting-point-node-id=49%3A38&mode=design"
@@ -834,7 +835,7 @@ export const figmaProjects = [
     title: "Calculator Design",
     subtitle: "Clean Utility UI Kit",
     category: "Component Design",
-    description: "Sleek, minimalist calculator interface with tactile button styling and refined layout proportions.",
+    description: "Minimalist calculator interface with balanced grid proportions and clear numeric contrast.",
     tags: ["Figma", "Calculator UI", "Clean Aesthetic", "UI Kit"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_S9EXNHkQPZ6Bpl2g-Calc.png",
     link: "https://www.figma.com/proto/vofmNpuEcaO0hg2nhbnCpb/Ratnakumar-A?page-id=0%3A1&type=design&node-id=44-24&viewport=223%2C312%2C0.1&t=VjY0xw7Daq4I1gsk-1&scaling=scale-down&mode=design"
@@ -844,7 +845,7 @@ export const figmaProjects = [
     title: "YouTube Premium Prototype : Redesign",
     subtitle: "Video Streaming Redesign",
     category: "Media UX",
-    description: "Modernized YouTube Premium experience with seamless video controls, intuitive playlists, and gesture navigation.",
+    description: "YouTube Premium mobile redesign focusing on gesture-based video controls and cleaner playlist management.",
     tags: ["Figma", "YouTube Redesign", "Video Player", "Interactive Prototype"],
     image: "/assets/users_cluee7fz4036qqd0171ygrjx3_uIUss4t5Ra5uCLNp-YT.png",
     link: "https://www.figma.com/proto/vofmNpuEcaO0hg2nhbnCpb/Ratnakumar-A?page-id=1%3A8&type=design&node-id=155-28&viewport=401%2C321%2C0.32&t=TMrT1Vh3ZTDAW7lv-1&scaling=scale-down&starting-point-node-id=155%3A28&mode=design"
@@ -864,7 +865,7 @@ export const figmaProjects = [
     title: "Login & Authentication Screen",
     subtitle: "Modern User Onboarding & Auth Flow",
     category: "UI/UX Design",
-    description: "Vibrant authentication and onboarding screen design featuring organic vector shapes, hot-air balloon illustration, clean input ergonomics, and social sign-in integrations.",
+    description: "Authentication and onboarding screen featuring vector illustrations, structured form fields, and social sign-in.",
     tags: ["Figma Design", "Login UI", "Auth Flow", "Visual Design"],
     image: "/assets/figma_login_design.png",
     link: "https://www.figma.com/design/vofmNpuEcaO0hg2nhbnCpb/Ratnakumar-A?node-id=1-18&t=Ns8SH8cFp06DefrR-1"
