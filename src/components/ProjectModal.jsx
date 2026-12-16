@@ -24,17 +24,19 @@ export default function ProjectModal({ item, project, onClose }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.25, ease: EASE_OUT }}
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl glass-panel text-zinc-900 dark:text-zinc-100 p-6 md:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.45)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+            className="relative w-full max-w-3xl max-h-[90vh] rounded-2xl overflow-hidden flex flex-col glass-panel text-zinc-900 dark:text-zinc-100 shadow-[0_24px_80px_rgba(0,0,0,0.45)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 p-2 rounded-lg glass-chip bg-white/85 dark:bg-black/70 hover:bg-[#e6192e] hover:border-[#e6192e] text-zinc-700 dark:text-zinc-300 hover:text-white transition-colors z-10 cursor-pointer"
+              className="absolute top-4 right-4 p-2 rounded-lg glass-chip bg-white/85 dark:bg-black/75 hover:bg-[#e6192e] hover:border-[#e6192e] text-zinc-700 dark:text-zinc-300 hover:text-white transition-colors z-20 cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
+
+            <div className="modal-scroll overflow-y-auto flex-1 p-6 md:p-8">
 
             {/* Visual Banner */}
             {data.image ? (
@@ -188,6 +190,7 @@ export default function ProjectModal({ item, project, onClose }) {
                   <ExternalLink className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </a>
               )}
+            </div>
             </div>
           </motion.div>
         </motion.div>
