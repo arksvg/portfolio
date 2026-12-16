@@ -6,9 +6,11 @@ import {
   Medal, Award, BadgeCheck
 } from 'lucide-react';
 import { achievementsData, publicationsData } from '../data/resume';
+import useIsMobile from '../hooks/useIsMobile';
 import { PageShell, Reveal, EASE_OUT } from '../components/Motion';
 
 export default function Achievements() {
+  const isMobile = useIsMobile();
   const [activeCategory, setActiveCategory] = useState('all');
   const [previewImage, setPreviewImage] = useState(null);
   const [copiedPubLink, setCopiedPubLink] = useState(null);
@@ -28,18 +30,20 @@ export default function Achievements() {
     { icon: BadgeCheck, value: 'OTS Award', label: 'On The Spot Honor', sub: 'NexTurn Delivery' }
   ];
 
+  const effectiveCategory = isMobile ? 'all' : activeCategory;
+
   const filteredAchievements = achievementsData.filter((item) => {
-    if (activeCategory === 'all') return true;
-    if (activeCategory === 'hackathons') {
+    if (effectiveCategory === 'all') return true;
+    if (effectiveCategory === 'hackathons') {
       return item.id.includes('hackathon') || item.badge.toLowerCase().includes('runner') || item.badge.toLowerCase().includes('winner') || item.badge.toLowerCase().includes('place');
     }
-    if (activeCategory === 'corporate') {
+    if (effectiveCategory === 'corporate') {
       return item.associatedWith === 'NexTurn' || item.id.includes('ots') || item.id.includes('speaker') || item.id.includes('vcet') || item.badge.toLowerCase().includes('keynote');
     }
-    if (activeCategory === 'academic') {
+    if (effectiveCategory === 'academic') {
       return item.id.includes('valedictorian') || item.id.includes('nss') || item.id.includes('sih') || item.id.includes('speaker');
     }
-    if (activeCategory === 'publications') {
+    if (effectiveCategory === 'publications') {
       return false;
     }
     return true;
@@ -88,8 +92,8 @@ export default function Achievements() {
         </div>
       </Reveal>
 
-      {/* Underline Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto border-b border-zinc-900/10 dark:border-white/[0.08]">
+      {/* Underline Filter Tabs (Desktop only; mobile defaults to All) */}
+      <div className="hidden md:flex items-center gap-2 overflow-x-auto border-b border-zinc-900/10 dark:border-white/[0.08]">
         {categories.map((cat) => {
           const isActive = activeCategory === cat.id;
           return (
@@ -221,7 +225,7 @@ export default function Achievements() {
       )}
 
       {/* Publications Section */}
-      {(activeCategory === 'all' || activeCategory === 'publications' || activeCategory === 'academic') && (
+      {(effectiveCategory === 'all' || effectiveCategory === 'publications' || effectiveCategory === 'academic') && (
         <Reveal>
           <section id="publications" className="pt-10 border-t border-zinc-900/10 dark:border-white/[0.08] space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
@@ -246,7 +250,7 @@ export default function Achievements() {
               {publicationsData.map((pub) => (
                 <div
                   key={pub.id}
-                  className="rounded-2xl glass-surface p-6 sm:p-8 space-y-5"
+                  className="rounded-2xl glass-panel p-6 sm:p-8 space-y-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2">

@@ -6,9 +6,11 @@ import { clientProjects, coreProjects, figmaProjects } from '../data/resume';
 import { useProjectVisibility } from '../context/ProjectVisibilityContext';
 import ProjectCard from '../components/ui/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
+import useIsMobile from '../hooks/useIsMobile';
 import { PageShell, EASE_OUT } from '../components/Motion';
 
 export default function Projects({ initialTab = 'all' }) {
+  const isMobile = useIsMobile();
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabParam || initialTab);
@@ -50,9 +52,11 @@ export default function Projects({ initialTab = 'all' }) {
     return nameMatch || taglineMatch || descMatch || catMatch || techMatch;
   };
 
+  const effectiveTab = isMobile ? 'all' : activeTab;
+
   const filteredProjects = allProjects.filter((p) => {
-    if (activeTab === 'client' && !activeClientProjects.some((cp) => cp.id === p.id || cp.name === p.name)) return false;
-    if (activeTab === 'core' && !coreProjects.some((cp) => cp.id === p.id || cp.title === p.title)) return false;
+    if (effectiveTab === 'client' && !activeClientProjects.some((cp) => cp.id === p.id || cp.name === p.name)) return false;
+    if (effectiveTab === 'core' && !coreProjects.some((cp) => cp.id === p.id || cp.title === p.title)) return false;
     return matchesSearch(p);
   });
 
@@ -65,7 +69,7 @@ export default function Projects({ initialTab = 'all' }) {
     { id: 'design', label: `UI/UX Design (${figmaProjects.length})` }
   ];
 
-  const isDesignTab = activeTab === 'design';
+  const isDesignTab = effectiveTab === 'design';
   const displayedItems = isDesignTab ? filteredDesigns : filteredProjects;
   const isEmpty = displayedItems.length === 0;
 
@@ -96,9 +100,9 @@ export default function Projects({ initialTab = 'all' }) {
         </p>
       </div>
 
-      {/* Underline Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-zinc-900/10 dark:border-white/[0.08] pb-3">
-        <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto -mb-3 pb-0">
+      {/* Underline Filter Tabs (Desktop only; mobile defaults to All) & Search */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-zinc-900/10 dark:border-white/[0.08] pb-3">
+        <div className="hidden md:flex items-center gap-2 w-auto overflow-x-auto -mb-3 pb-0">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -124,7 +128,7 @@ export default function Projects({ initialTab = 'all' }) {
           })}
         </div>
 
-        <div className="relative w-full sm:w-72">
+        <div className="relative w-full md:w-72">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 dark:text-zinc-400" strokeWidth={1.75} />
           <input
             type="text"

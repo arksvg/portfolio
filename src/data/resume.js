@@ -595,38 +595,6 @@ export const clientProjects = [
     glowColor: "rgba(245, 158, 11, 0.25)"
   },
   {
-    id: "jeeva_associates",
-    name: "Jeeva Associates",
-    tagline: "Corporate Consulting & Tax Advisory Firm",
-    category: "Live Client Site",
-    description: "Corporate digital presence delivering tax consulting, auditing services, and direct appointment scheduling.",
-    features: [
-      "Taxation and financial consulting services catalog",
-      "Consultation appointment request and inquiry portal",
-      "Corporate compliance guidelines and advisory"
-    ],
-    tech: ["Next.js", "Consulting", "Auditing", "Lead Gen", "Tailwind CSS"],
-    link: "https://jeevassociates.com/",
-    motif: "corporate",
-    glowColor: "rgba(59, 130, 246, 0.25)"
-  },
-  {
-    id: "dfs_home_bakes",
-    name: "DFS Home Bakes",
-    tagline: "Artisan Bakery & Custom Cake Web Store",
-    category: "Live Client Site",
-    description: "Custom cake showcase and bakery ordering platform with dessert menus and direct WhatsApp ordering.",
-    features: [
-      "Visual custom cake and pastry flavor menu",
-      "One-click WhatsApp order generation with prefilled items",
-      "Customer reviews and occasion cake galleries"
-    ],
-    tech: ["React", "WhatsApp Commerce", "Bakery UI", "Vercel"],
-    link: "https://dfshomebakes.vercel.app/",
-    motif: "bakery",
-    glowColor: "rgba(236, 72, 153, 0.25)"
-  },
-  {
     id: "an_microgreens",
     name: "AN Microgreens",
     tagline: "Organic Superfoods & Urban Farming Portal",
@@ -641,22 +609,6 @@ export const clientProjects = [
     link: "https://an-microgreens.vercel.app/",
     motif: "microgreens",
     glowColor: "rgba(16, 185, 129, 0.25)"
-  },
-  {
-    id: "rubi_masala",
-    name: "Rubi Masala",
-    tagline: "Authentic Traditional Spice Blends",
-    category: "Live Client Site",
-    description: "Food brand showcase highlighting traditional spice blends and wholesale distributor networks.",
-    features: [
-      "Product range breakdown with ingredient authenticity certification",
-      "Wholesale and retail distributor contact portal",
-      "Traditional stone grinding process storytelling"
-    ],
-    tech: ["React", "Brand Identity", "Spice Processing", "Catalog"],
-    link: "https://rubimasala.vercel.app/",
-    motif: "spice",
-    glowColor: "rgba(234, 88, 12, 0.25)"
   },
   {
     id: "varma_sakshi",
@@ -689,22 +641,6 @@ export const clientProjects = [
     link: "https://violinist.in/",
     motif: "violin",
     glowColor: "rgba(168, 85, 247, 0.25)"
-  },
-  {
-    id: "sundaram_jewellery",
-    name: "Sundaram Jewellery",
-    tagline: "Luxury Gold & Diamond Collection Storefront",
-    category: "Live Client Site",
-    description: "Jewellery storefront featuring bridal collections, daily gold rate updates, and showroom guidance.",
-    features: [
-      "Daily gold and silver market rate updates",
-      "High-resolution bridal and festive jewelry catalog",
-      "Showroom appointment and map locator"
-    ],
-    tech: ["React", "Luxury Retail", "Jewellery Store", "E-Catalog"],
-    link: "https://sundaram-jewellery.vercel.app/",
-    motif: "jewellery",
-    glowColor: "rgba(245, 158, 11, 0.25)"
   }
 ];
 
