@@ -162,7 +162,6 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const [maxShift, setMaxShift] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(0);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -193,21 +192,9 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
     };
   }, [projects.length]);
 
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', (latest) => {
-      if (projects.length <= 1) return;
-      const idx = Math.min(
-        projects.length - 1,
-        Math.max(0, Math.round(latest * (projects.length - 1)))
-      );
-      setActiveIndex(idx);
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress, projects.length]);
-
-  const rawX = useTransform(scrollYProgress, [0.05, 0.92], [0, -maxShift]);
-  const smoothX = useSpring(rawX, { stiffness: 160, damping: 28, mass: 0.4 });
-  const progressBarScale = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
+  // Finish horizontal slide at 72% progress so the 4th card stays fully visible before scrolling down
+  const rawX = useTransform(scrollYProgress, [0.04, 0.72], [0, -maxShift]);
+  const smoothX = useSpring(rawX, { stiffness: 240, damping: 32, mass: 0.25 });
 
   const partnerLogos = [
     { src: '/assets/logos/nexturn_logo.png', alt: 'NexTurn' },
@@ -231,11 +218,11 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
       <section
         id="projects"
         ref={sectionRef}
-        className="sw-section relative lg:min-h-[210vh]"
+        className="sw-section relative lg:min-h-[260vh]"
       >
         <div className="sw-inner lg:sticky lg:top-24 lg:py-8">
           <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-10">
-            {/* Left Fixed Intro + Scroll Progress Indicator */}
+            {/* Left Fixed Intro */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -257,27 +244,6 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
                 </p>
               </div>
 
-              {/* Scroll Step Indicator (Desktop) */}
-              <div className="hidden lg:block space-y-2 max-w-[260px]">
-                <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-zinc-500 dark:text-white/55">
-                  <span>
-                    <span className="text-[#d91428] dark:text-[#ffd454]">
-                      0{activeIndex + 1}
-                    </span>{' '}
-                    / 0{projects.length}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-widest opacity-80">
-                    Scroll to explore
-                  </span>
-                </div>
-                <div className="h-[2px] w-full rounded-full bg-zinc-900/12 dark:bg-white/10 overflow-hidden">
-                  <motion.div
-                    style={{ scaleX: progressBarScale, transformOrigin: '0% 50%' }}
-                    className="h-full w-full bg-gradient-to-r from-[#e6192e] to-[#ffd454]"
-                  />
-                </div>
-              </div>
-
               <div>
                 <Link
                   to="/projects"
@@ -290,11 +256,11 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
             </motion.div>
 
             {/* Right Viewport: Horizontal Scroll Track on Desktop, One-by-One Stagger Grid on Mobile/Tablet */}
-            <div ref={viewportRef} className="flex-1 min-w-0 lg:overflow-x-clip py-3">
+            <div ref={viewportRef} className="flex-1 min-w-0 lg:overflow-x-clip py-4 -my-4">
               <motion.div
                 ref={trackRef}
                 style={{ x: maxShift > 0 ? smoothX : 0 }}
-                className="sw-track grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-6 xl:gap-7 items-stretch"
+                className="sw-track grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:w-max lg:pr-6 gap-6 xl:gap-7 items-stretch"
               >
                 {projects.map((proj, idx) => (
                   <TiltWorkCard
