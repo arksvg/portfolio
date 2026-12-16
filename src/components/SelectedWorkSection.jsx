@@ -1,9 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useMotionValue, useSpring, useTransform, useScroll } from 'framer-motion';
 import { EASE_OUT } from './Motion';
 
-function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
+function TiltWorkCard({ project, index, onSelect }) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -15,10 +15,6 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
     stiffness: 260,
     damping: 22
   });
-
-  // Staggered vertical scroll-settled elevation: cards 2 & 3 start lower and glide cleanly into alignment
-  const startOffset = index === 0 ? 0 : index === 1 ? 72 : 120;
-  const scrollY = useTransform(scrollProgress, [0, 0.75], [startOffset, 0]);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -33,17 +29,22 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
     mouseY.set(0);
   };
 
-  const subtitle =
-    project.id === 'care_space'
-      ? 'Healthcare Pose-Tracking App'
-      : project.id === 'reclaimz'
-      ? 'FinTech Revenue Cycle & Claims'
-      : 'Automated SOW & Finance PWA';
+  const subtitleMap = {
+    care_space: 'Healthcare Pose-Tracking App',
+    reclaimz: 'FinTech Revenue Cycle & Claims',
+    nextbiller: 'Automated SOW & Finance PWA',
+    nexus_2027: 'Sports Day & Gala Event Portal'
+  };
+  const subtitle = subtitleMap[project.id] || project.tagline || 'Featured Project';
 
   return (
     <motion.div
-      style={{ y: scrollY, perspective: 1000 }}
-      className="sw-card-entry"
+      initial={{ opacity: 0, y: 28, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, delay: Math.min(index * 0.08, 0.24), ease: EASE_OUT }}
+      style={{ perspective: 1000 }}
+      className="sw-card-entry w-full lg:w-[320px] xl:w-[345px] shrink-0"
     >
       <motion.article
         tabIndex={0}
@@ -66,7 +67,7 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
         whileTap={{ scale: 0.985 }}
         className="sw-card group relative h-[390px] sm:h-[430px] rounded-[20px] overflow-hidden cursor-pointer border border-zinc-900/12 dark:border-white/[0.12] hover:border-[#e6192e]/75 bg-[#120b0c] shadow-[0_24px_54px_-18px_rgba(17,11,12,0.28)] dark:shadow-[0_26px_60px_-16px_rgba(0,0,0,0.8)] hover:shadow-[0_24px_56px_-10px_rgba(230,25,46,0.32)] transition-colors duration-300"
       >
-        {/* Image Wrap (Laptop Mockup for NexTBiller app preview, logo stage for Care Space / Reclaimz) */}
+        {/* Image Wrap */}
         <div
           className={`sw-card-img-wrap relative w-full h-full flex items-center justify-center ${
             project.bannerBg || 'bg-gradient-to-br from-[#1b0c0e] via-[#100607] to-[#080404]'
@@ -91,6 +92,13 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
                 <div className="w-10 h-[3px] rounded-b-sm bg-zinc-700/75" />
               </div>
             </div>
+          ) : project.id === 'nexus_2027' ? (
+            <img
+              src={project.image}
+              alt={`${project.displayTitle} desktop & mobile preview`}
+              loading="lazy"
+              className="sw-card-img w-full h-full object-contain px-4 pt-12 pb-24 transition-transform duration-700 ease-out group-hover:scale-105"
+            />
           ) : (
             <img
               src={project.image}
@@ -112,11 +120,11 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
         </div>
 
         {/* Top Badges */}
-        <div className="absolute top-4 right-4 z-10 flex flex-wrap justify-end gap-1.5">
+        <div className="absolute top-4 right-4 z-10 flex flex-wrap justify-end gap-1.5 max-w-[85%]">
           {project.badges?.slice(0, 2).map((tag) => (
             <span
               key={tag}
-              className="backdrop-blur-md bg-black/45 border border-white/20 rounded-full px-2.5 py-0.5 font-heading font-semibold text-[10px] tracking-[0.04em] uppercase text-white/90"
+              className="backdrop-blur-md bg-black/55 border border-white/20 rounded-full px-2.5 py-0.5 font-heading font-semibold text-[10px] tracking-[0.04em] uppercase text-white/95"
             >
               {tag}
             </span>
@@ -151,10 +159,55 @@ const SHOW_ECOSYSTEM_MARQUEE = false;
 
 export default function SelectedWorkSection({ projects, onSelectProject }) {
   const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
+  const trackRef = useRef(null);
+  const [maxShift, setMaxShift] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ['start 85%', 'center 45%']
+    offset: ['start start', 'end end']
   });
+
+  // Measure horizontal scroll runway so cards glide cleanly one-by-one into view
+  useEffect(() => {
+    const measure = () => {
+      if (!viewportRef.current || !trackRef.current) return;
+      const isDesktop = window.innerWidth >= 1024;
+      if (!isDesktop) {
+        setMaxShift(0);
+        return;
+      }
+      const overflow = Math.max(0, trackRef.current.scrollWidth - viewportRef.current.clientWidth);
+      setMaxShift(overflow);
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (ro && viewportRef.current) ro.observe(viewportRef.current);
+    if (ro && trackRef.current) ro.observe(trackRef.current);
+    window.addEventListener('resize', measure);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, [projects.length]);
+
+  useEffect(() => {
+    const unsubscribe = scrollYProgress.on('change', (latest) => {
+      if (projects.length <= 1) return;
+      const idx = Math.min(
+        projects.length - 1,
+        Math.max(0, Math.round(latest * (projects.length - 1)))
+      );
+      setActiveIndex(idx);
+    });
+    return () => unsubscribe();
+  }, [scrollYProgress, projects.length]);
+
+  const rawX = useTransform(scrollYProgress, [0.05, 0.92], [0, -maxShift]);
+  const smoothX = useSpring(rawX, { stiffness: 160, damping: 28, mass: 0.4 });
+  const progressBarScale = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
 
   const partnerLogos = [
     { src: '/assets/logos/nexturn_logo.png', alt: 'NexTurn' },
@@ -170,35 +223,59 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
   return (
     <div
       id="section-work"
-      ref={sectionRef}
-      className={`about-projects-wrap max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24 ${
+      className={`about-projects-wrap max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 ${
         SHOW_ECOSYSTEM_MARQUEE ? 'space-y-16 lg:space-y-24' : ''
       }`}
     >
-      {/* 3D Staggered Selected Work Showcase */}
-      <section id="projects" className="sw-section">
-        <div className="sw-inner">
-          <div className="sw-track grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 items-start">
-            {/* Left Intro Block */}
+      {/* Scroll-Driven Horizontal Featured Projects Showcase */}
+      <section
+        id="projects"
+        ref={sectionRef}
+        className="sw-section relative lg:min-h-[210vh]"
+      >
+        <div className="sw-inner lg:sticky lg:top-24 lg:py-8">
+          <div className="flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-10">
+            {/* Left Fixed Intro + Scroll Progress Indicator */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, ease: EASE_OUT }}
-              className="sw-left-item sm:col-span-2 lg:col-span-3 flex flex-col justify-between space-y-6 lg:pt-4"
+              className="sw-left-item lg:w-[295px] xl:w-[320px] shrink-0 flex flex-col justify-between space-y-6"
             >
               <div className="space-y-3">
                 <span className="text-[11px] font-heading font-bold uppercase tracking-[2px] text-[#b45309] dark:text-[#ffd454]">
                   Featured Projects
                 </span>
-                <h2 className="sw-heading font-display text-[42px] sm:text-[50px] xl:text-[56px] leading-[0.95] tracking-[1.5px] uppercase text-[#110b0c] dark:text-white">
+                <h2 className="sw-heading font-display text-[42px] sm:text-[50px] xl:text-[54px] leading-[0.95] tracking-[1.5px] uppercase text-[#110b0c] dark:text-white">
                   Shipped Products
                   <br />
                   <span className="text-[#d91428] dark:text-[#e6192e]">&amp; Flagship Apps</span>
                 </h2>
-                <p className="font-heading text-xs sm:text-[13px] leading-[20px] text-zinc-600 dark:text-white/65 max-w-[270px]">
-                  End-to-end React, TypeScript, Spring Boot, and AI-powered applications engineered and deployed for healthcare, fintech, and enterprise operations.
+                <p className="font-heading text-xs sm:text-[13px] leading-[20px] text-zinc-600 dark:text-white/65 max-w-[285px]">
+                  End-to-end React, TypeScript, Spring Boot, Ant Design, and AI-powered applications built across healthcare, fintech, events, and enterprise operations.
                 </p>
+              </div>
+
+              {/* Scroll Step Indicator (Desktop) */}
+              <div className="hidden lg:block space-y-2 max-w-[260px]">
+                <div className="flex items-center justify-between text-[11px] font-mono font-semibold text-zinc-500 dark:text-white/55">
+                  <span>
+                    <span className="text-[#d91428] dark:text-[#ffd454]">
+                      0{activeIndex + 1}
+                    </span>{' '}
+                    / 0{projects.length}
+                  </span>
+                  <span className="text-[10px] uppercase tracking-widest opacity-80">
+                    Scroll to explore
+                  </span>
+                </div>
+                <div className="h-[2px] w-full rounded-full bg-zinc-900/12 dark:bg-white/10 overflow-hidden">
+                  <motion.div
+                    style={{ scaleX: progressBarScale, transformOrigin: '0% 50%' }}
+                    className="h-full w-full bg-gradient-to-r from-[#e6192e] to-[#ffd454]"
+                  />
+                </div>
               </div>
 
               <div>
@@ -212,17 +289,22 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
               </div>
             </motion.div>
 
-            {/* 3 Staggered 3D Project Cards */}
-            <div className="sm:col-span-2 lg:col-span-9 grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-7 pb-4 lg:pb-24">
-              {projects.map((proj, idx) => (
-                <TiltWorkCard
-                  key={proj.id}
-                  project={proj}
-                  index={idx}
-                  scrollProgress={scrollYProgress}
-                  onSelect={onSelectProject}
-                />
-              ))}
+            {/* Right Viewport: Horizontal Scroll Track on Desktop, One-by-One Stagger Grid on Mobile/Tablet */}
+            <div ref={viewportRef} className="flex-1 min-w-0 lg:overflow-x-clip py-3">
+              <motion.div
+                ref={trackRef}
+                style={{ x: maxShift > 0 ? smoothX : 0 }}
+                className="sw-track grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row gap-6 xl:gap-7 items-stretch"
+              >
+                {projects.map((proj, idx) => (
+                  <TiltWorkCard
+                    key={proj.id}
+                    project={proj}
+                    index={idx}
+                    onSelect={onSelectProject}
+                  />
+                ))}
+              </motion.div>
             </div>
           </div>
         </div>

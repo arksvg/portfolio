@@ -61,10 +61,11 @@ export default function Home({ onToast }) {
     }
   ];
 
-  // Top 3 Shipped Flagship Projects matching Figma 3-column tall showcase
+  // Shipped Flagship Projects (4 Featured Projects)
   const careSpace = clientProjects.find((p) => p.id === 'care_space');
   const reclaimz = clientProjects.find((p) => p.id === 'reclaimz');
   const nextBiller = coreProjects.find((p) => p.id === 'nextbiller');
+  const nexus2027 = clientProjects.find((p) => p.id === 'nexus_2027');
 
   const shippedProjects = [
     careSpace && {
@@ -87,6 +88,13 @@ export default function Home({ onToast }) {
       badges: ['AI Platform', 'B2B', 'PWA'],
       shortSummary:
         'Automated SOW parser, Zoho attendance auto-billing, and Gemini AI financial approval platform with multi-currency ECB FX invoicing.'
+    },
+    nexus2027 && {
+      ...nexus2027,
+      displayTitle: 'NexTurn NEXUS 2027',
+      badges: ['React + AntD', 'Vite', 'Responsive'],
+      shortSummary:
+        'Responsive Sports Day & Gala Night event portal built with React, Ant Design, Vite, and JavaScript featuring live countdowns and venue maps.'
     }
   ].filter(Boolean);
 
@@ -207,7 +215,7 @@ export default function Home({ onToast }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: EASE_OUT }}
-      className="w-full overflow-x-hidden"
+      className="w-full overflow-x-clip"
     >
       {/* ================================================================== */}
       {/* 1. HERO SECTION (Exact Reference Coordinates & Positions)          */}
