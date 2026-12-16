@@ -22,19 +22,23 @@ export default function ProjectCard({ project, onSelect }) {
           <img
             src={project.image}
             alt={project.title || project.name}
-            className={`w-full h-full ${project.id === 'care_space' || project.objectFit === 'cover' ? 'object-cover p-0' : 'object-contain p-5'} transition-transform duration-500 group-hover:scale-105`}
+            className={`w-full h-full ${project.id === 'care_space' || project.objectFit === 'cover' ? 'object-cover p-0' : 'object-contain px-5 pb-4 pt-12'} transition-transform duration-500 group-hover:scale-105`}
             loading="lazy"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
-          {project.badge && (
-            <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-[#e6192e] text-white text-[11px] font-semibold shadow-[0_4px_16px_rgba(230,25,46,0.45)] z-10">
-              {project.badge}
-            </span>
-          )}
-          {project.category && (
-            <span className="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[11px] font-medium text-zinc-100 z-10">
-              {project.category}
-            </span>
+          {(project.category || project.badge) && (
+            <div className="absolute top-3 inset-x-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+              {project.category && (
+                <span className="px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10.5px] font-medium text-zinc-100 whitespace-nowrap shadow-sm">
+                  {project.category}
+                </span>
+              )}
+              {project.badge && (
+                <span className="ml-auto px-2.5 py-0.5 rounded-full bg-[#e6192e] text-white text-[10.5px] font-semibold whitespace-nowrap shadow-[0_4px_16px_rgba(230,25,46,0.45)]">
+                  {project.badge}
+                </span>
+              )}
+            </div>
           )}
         </div>
       ) : project.motif && MotifComponent ? (

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Download, X, ArrowUpRight, Sun, Moon } from 'lucide-react';
+import { Download, ArrowUpRight, Sun, Moon } from 'lucide-react';
 import { profile } from '../../data/resume';
 import { useTheme } from '../../context/ThemeContext';
 
@@ -11,6 +11,35 @@ export default function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
+
+  const renderToggleIcon = (isExpanded) => (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="w-4 h-4 text-zinc-700 dark:text-[#dedede] transition-transform duration-200"
+      aria-hidden="true"
+    >
+      <path d="M3 6h18" />
+      <path d="M3 18h18" />
+      {isExpanded ? (
+        <>
+          {/* Left arrow inside hamburger -> collapse */}
+          <path d="M10 12h11" />
+          <path d="M7 9l-3 3 3 3" />
+        </>
+      ) : (
+        <>
+          {/* Right arrow inside hamburger -> expand */}
+          <path d="M3 12h11" />
+          <path d="M17 9l3 3-3 3" />
+        </>
+      )}
+    </svg>
+  );
 
   const navItems = [
     { label: 'Home', type: 'scroll', target: 'hero', route: '/' },
@@ -64,7 +93,7 @@ export default function Navbar() {
           collapsed ? 'w-[260px] sm:w-[290px]' : 'w-full max-w-[680px]'
         }`}
       >
-        {/* Left Avatar + Name */}
+        {/* Left Rounded Portrait Avatar + Name */}
         <Link
           to="/"
           onClick={() => {
@@ -72,11 +101,12 @@ export default function Navbar() {
           }}
           className="flex items-center gap-2.5 shrink-0 group"
         >
-          <div className="relative w-[28px] h-[28px] rounded-full overflow-hidden border border-zinc-900/15 dark:border-white/25 bg-zinc-100 dark:bg-[#120a0a] group-hover:border-[#e6192e] transition-colors">
+          <div className="relative w-[28px] h-[28px] rounded-full overflow-hidden border border-[#e6192e]/75 group-hover:border-[#ffd454] shadow-[0_2px_10px_rgba(230,25,46,0.28)] bg-[#2b080d] transition-colors shrink-0">
             <img
-              src={profile.avatar}
+              src="/assets/header-avatar.png"
               alt={profile.name}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover"
+              draggable={false}
             />
           </div>
           <span
@@ -154,17 +184,18 @@ export default function Navbar() {
               }
             }}
             aria-label="Toggle navigation menu"
-            className="w-7 h-7 rounded-full flex flex-col items-center justify-center gap-[3px] hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+            title={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+            className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
-            {mobileOpen ? (
-              <X className="w-3.5 h-3.5 text-zinc-700 dark:text-[#dedede]" />
-            ) : (
-              <>
-                <span className="w-3.5 h-[1.5px] rounded-full bg-zinc-700 dark:bg-[#dedede]" />
-                <span className="w-3.5 h-[1.5px] rounded-full bg-zinc-500 dark:bg-[#b8b8b8]" />
-                <span className="w-3.5 h-[1.5px] rounded-full bg-zinc-700 dark:bg-[#dedede]" />
-              </>
-            )}
+            {/* Mobile (<768px): Left-arrow hamburger when drawer open, Right-arrow hamburger when closed */}
+            <span className="md:hidden flex items-center justify-center">
+              {renderToggleIcon(mobileOpen)}
+            </span>
+
+            {/* Desktop (>=768px): Left-arrow hamburger when expanded (collapse), Right-arrow hamburger when collapsed (expand) */}
+            <span className="hidden md:flex items-center justify-center">
+              {renderToggleIcon(!collapsed)}
+            </span>
           </button>
         </div>
       </motion.div>

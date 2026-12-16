@@ -32,7 +32,7 @@ export default function Home({ onToast }) {
     onToast?.({ message: `${label} copied to clipboard!` });
   };
 
-  // 5 Workflow Cards ("FROM IDEAS TO PRODUCTION" — UI/UX, React & Java)
+  // 5 Workflow Cards ("FROM IDEAS TO PRODUCTION" - UI/UX, React & Java)
   const processSteps = [
     {
       icon: Compass,
@@ -142,21 +142,21 @@ export default function Home({ onToast }) {
   // 8 Achievement Cards (4x2 Grid matching Figma)
   const topAchievements = [
     {
-      title: 'UYIR State Hackathon — 1st Prize',
+      title: 'UYIR State Hackathon - 1st Prize',
       issuer: 'Govt. of Tamil Nadu',
       year: '2025',
       image: achievementsData.find((a) => a.id === 'uyir_hackathon')?.image,
       data: achievementsData.find((a) => a.id === 'uyir_hackathon')
     },
     {
-      title: 'Youth Action Hackathon — 2nd Runner Up',
+      title: 'Youth Action Hackathon - 2nd Runner Up',
       issuer: 'Trichy City Corp',
       year: '2026',
       image: achievementsData.find((a) => a.id === 'youth_action_hackathon')?.image,
       data: achievementsData.find((a) => a.id === 'youth_action_hackathon')
     },
     {
-      title: 'NextHack MobAiThon — 2nd Place',
+      title: 'NextHack MobAiThon - 2nd Place',
       issuer: 'NexTurn',
       year: '2026',
       image: achievementsData.find((a) => a.id === 'mobai_hackathon')?.image,
@@ -177,7 +177,7 @@ export default function Home({ onToast }) {
       data: achievementsData.find((a) => a.id === 'sih_jury_2026')
     },
     {
-      title: 'Keynote Speaker — Placement Roadmap',
+      title: 'Keynote Speaker - Placement Roadmap',
       issuer: 'VCET Madurai',
       year: '2026',
       image: achievementsData.find((a) => a.id === 'vcet_neural_forum_2026')?.image,
@@ -518,7 +518,7 @@ export default function Home({ onToast }) {
           </h2>
 
           <p className="mt-6 max-w-5xl mx-auto text-center font-heading text-sm sm:text-[17px] leading-[30px] text-zinc-600 dark:text-[#aba9a9]">
-            AI integration accelerates engineering velocity, synthesises insights, and expands product possibilities. From automated SOW parsing with Gemini AI and 33-point MediaPipe computer vision in healthcare platforms to structuring React &amp; Spring Boot architectures, AI streamlines my workflow and supports informed decision-making — keeping every solution aligned with user needs and enterprise scale.
+            AI integration accelerates engineering velocity, synthesises insights, and expands product possibilities. From automated SOW parsing with Gemini AI and 33-point MediaPipe computer vision in healthcare platforms to structuring React &amp; Spring Boot architectures, AI streamlines my workflow and supports informed decision-making - keeping every solution aligned with user needs and enterprise scale.
           </p>
         </Reveal>
 
@@ -559,12 +559,12 @@ export default function Home({ onToast }) {
       </section>
 
       {/* ================================================================== */}
-      {/* 5. PROFESSIONAL ACHIEVEMENTS                                       */}
+      {/* 5. KEY ACHIEVEMENTS                                                */}
       {/* ================================================================== */}
       <section id="achievements" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20">
         <Reveal>
           <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
-            PROFESSIONAL <span className="text-[#d91428] dark:text-[#ff1e1e]">ACHIEVEMENTS</span>
+            KEY <span className="text-[#d91428] dark:text-[#ff1e1e]">ACHIEVEMENTS</span>
           </h2>
         </Reveal>
 
@@ -578,30 +578,46 @@ export default function Home({ onToast }) {
           {topAchievements.map((item) => (
             <motion.div
               key={item.title}
+              role="button"
+              tabIndex={0}
               variants={staggerItem}
               whileHover={{ y: -5, scale: 1.015, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
               whileTap={{ scale: 0.985 }}
               onClick={() => setPreviewAchievement(item)}
-              className="glass-surface rounded-[15px] p-6 flex flex-col justify-between gap-4 cursor-pointer group"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setPreviewAchievement(item);
+                }
+              }}
+              aria-label={`View details for ${item.title}`}
+              className="glass-surface rounded-[15px] p-6 flex flex-col justify-between gap-4 cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#e6192e]/60"
             >
-              <div className="w-full h-[150px] rounded-[10px] overflow-hidden bg-zinc-900/90 dark:bg-black/60 border border-zinc-900/10 dark:border-white/10">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
-                />
-              </div>
+              <div className="space-y-4">
+                <div className="w-full h-[150px] rounded-[10px] overflow-hidden bg-zinc-900/90 dark:bg-black/60 border border-zinc-900/10 dark:border-white/10">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
 
-              <div className="space-y-1.5">
-                <h3 className="font-heading font-bold text-[15.5px] tracking-[1.2px] uppercase text-[#12090a] dark:text-white leading-snug line-clamp-2">
+                <h3 className="font-heading font-bold text-[15.5px] tracking-[1.2px] uppercase text-[#12090a] dark:text-white leading-snug line-clamp-2 group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors">
                   {item.title}
                 </h3>
-                <div className="font-heading font-semibold text-[14.5px] text-zinc-500 dark:text-[#a7a7a7] group-hover:text-[#d91428] dark:group-hover:text-[#ffac13] transition-colors flex items-center gap-1.5">
-                  <span>{item.issuer}</span>
+              </div>
+
+              <div className="pt-3 border-t border-zinc-900/10 dark:border-white/[0.08] flex items-center justify-between gap-2">
+                <div className="font-heading font-semibold text-[13px] text-zinc-500 dark:text-[#a7a7a7] group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors flex items-center gap-1.5 min-w-0 truncate">
+                  <span className="truncate">{item.issuer}</span>
                   <span>•</span>
-                  <span className="font-bold">{item.year}</span>
+                  <span className="font-bold shrink-0">{item.year}</span>
                 </div>
+
+                <span className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-[#110b0c] dark:bg-white/10 group-hover:bg-[#e6192e] text-white border border-[#110b0c] dark:border-white/15 group-hover:border-[#e6192e] transition-all duration-300">
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" strokeWidth={2.2} />
+                </span>
               </div>
             </motion.div>
           ))}
@@ -742,28 +758,36 @@ export default function Home({ onToast }) {
             <div className="lg:col-span-3">
               <Link
                 to="/experience"
-                className="block relative h-[220px] rounded-[13px] bg-[#1a0709] dark:bg-[#140909] border border-zinc-900/15 dark:border-white/10 hover:border-[#e6192e] overflow-hidden group transition-all shadow-lg"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(circle at 70% 35%, rgba(230,25,46,0.42), rgba(10,4,4,0.95) 75%)'
-                }}
+                aria-label="Explore Experience and Engineering Journey"
+                className="block relative h-[220px] rounded-[13px] bg-[#06112b] border border-zinc-900/15 dark:border-blue-400/20 hover:border-[#ffd454] overflow-hidden group transition-all shadow-lg"
               >
                 <img
-                  src="/assets/profile_photo_nobg.png"
+                  src="/assets/stage_thinking_portrait.jpg"
                   alt={profile.name}
-                  className="absolute right-1 bottom-0 h-[200px] w-auto object-contain object-bottom group-hover:scale-105 transition-transform duration-500"
+                  className="absolute right-0 top-0 h-full w-[78%] object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
+                  loading="lazy"
                 />
-                <div className="relative z-10 p-5 h-full flex flex-col justify-between max-w-[60%]">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 pointer-events-none"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(95deg, #050c22 0%, rgba(5,12,34,0.92) 38%, rgba(5,12,34,0.45) 62%, rgba(5,12,34,0.12) 100%), linear-gradient(180deg, rgba(5,12,34,0.1) 55%, rgba(5,12,34,0.85) 100%)'
+                  }}
+                />
+                <div className="relative z-10 p-5 h-full flex flex-col justify-between max-w-[62%]">
                   <div>
                     <div className="font-script text-lg text-[#ffd454]">Ratnakumar A</div>
-                    <div className="font-display text-2xl leading-none text-white mt-1">
-                      CAREER &amp; CREDENTIALS
+                    <div className="font-display text-2xl leading-[0.95] tracking-[0.5px] text-white mt-1 uppercase">
+                      THINK DEEP.
+                      <br />
+                      BUILD BOLD.
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-white/85 group-hover:text-[#ffd454]">
-                    <span>View Experience</span>
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-white/90 group-hover:text-[#ffd454] transition-colors">
+                    <span>Explore Journey</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.2} />
                   </span>
                 </div>
                 {showcasePreviewImage && <span className="sr-only">{showcasePreviewImage}</span>}

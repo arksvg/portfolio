@@ -9,7 +9,7 @@ export const profile = {
   headline: "Associate Cloud Engineer III @ NexTurn | Fullstack Developer (React + Java with Spring Boot)",
   experienceYears: "3+ Years",
   summary: "Associate Cloud Engineer III with 3+ years of experience building web applications and microservices with React, TypeScript, Java, and Spring Boot. Focused on frontend performance, clean component architecture, RESTful API design, and automated CI/CD workflows.",
-  bio: "Associate Cloud Engineer III and Fullstack Engineer specializing in React, TypeScript, Java, and Spring Boot — building healthcare platforms, fintech analytics dashboards, and cloud microservices.",
+  bio: "Associate Cloud Engineer III and Fullstack Engineer specializing in React, TypeScript, Java, and Spring Boot - building healthcare platforms, fintech analytics dashboards, and cloud microservices.",
   avatar: "/assets/profile_photo.jpg",
   contact: {
     email: "arksvg@gmail.com",

@@ -48,7 +48,7 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
       <motion.article
         tabIndex={0}
         role="button"
-        aria-label={`${project.displayTitle} — ${subtitle}`}
+        aria-label={`${project.displayTitle} - ${subtitle}`}
         onClick={() => onSelect(project)}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
@@ -66,20 +66,39 @@ function TiltWorkCard({ project, index, scrollProgress, onSelect }) {
         whileTap={{ scale: 0.985 }}
         className="sw-card group relative h-[390px] sm:h-[430px] rounded-[20px] overflow-hidden cursor-pointer border border-zinc-900/12 dark:border-white/[0.12] hover:border-[#e6192e]/75 bg-[#120b0c] shadow-[0_24px_54px_-18px_rgba(17,11,12,0.28)] dark:shadow-[0_26px_60px_-16px_rgba(0,0,0,0.8)] hover:shadow-[0_24px_56px_-10px_rgba(230,25,46,0.32)] transition-colors duration-300"
       >
-        {/* Image Wrap */}
+        {/* Image Wrap (Laptop Mockup for NexTBiller app preview, logo stage for Care Space / Reclaimz) */}
         <div
           className={`sw-card-img-wrap relative w-full h-full flex items-center justify-center ${
             project.bannerBg || 'bg-gradient-to-br from-[#1b0c0e] via-[#100607] to-[#080404]'
           }`}
         >
-          <img
-            src={project.image}
-            alt={project.displayTitle}
-            loading="lazy"
-            className={`sw-card-img w-full h-full object-contain ${
-              project.id === 'nextbiller' ? 'p-4 pb-24' : 'p-8 pb-24'
-            } transition-transform duration-700 ease-out group-hover:scale-105`}
-          />
+          {project.id === 'nextbiller' ? (
+            <div className="w-full px-5 pb-20 pt-10 flex flex-col items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+              {/* Laptop Lid & 16:10 Screen */}
+              <div className="relative w-full max-w-[265px] rounded-t-[10px] bg-gradient-to-b from-zinc-800 to-zinc-950 p-[5px] pt-[8px] border border-white/20 shadow-[0_18px_38px_rgba(0,0,0,0.75)]">
+                <div className="w-1 h-1 rounded-full bg-zinc-500/80 mx-auto mb-[4px]" />
+                <div className="w-full aspect-[16/10] rounded-[3px] overflow-hidden bg-zinc-950 border border-white/5">
+                  <img
+                    src={project.image}
+                    alt={`${project.displayTitle} laptop preview`}
+                    loading="lazy"
+                    className="sw-card-img w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+              {/* Laptop Metallic Base & Thumb Notch */}
+              <div className="relative w-[285px] max-w-[94%] h-[9px] rounded-b-[8px] bg-gradient-to-b from-zinc-300 via-zinc-400 to-zinc-600 shadow-[0_8px_18px_rgba(0,0,0,0.65)] flex items-start justify-center">
+                <div className="w-10 h-[3px] rounded-b-sm bg-zinc-700/75" />
+              </div>
+            </div>
+          ) : (
+            <img
+              src={project.image}
+              alt={project.displayTitle}
+              loading="lazy"
+              className="sw-card-img w-full h-full object-contain p-8 pb-24 transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          )}
 
           {/* Ambient Crimson Spotlight */}
           <div
@@ -170,15 +189,15 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
             >
               <div className="space-y-3">
                 <span className="text-[11px] font-heading font-bold uppercase tracking-[2px] text-[#b45309] dark:text-[#ffd454]">
-                  Featured Builds
+                  Featured Projects
                 </span>
                 <h2 className="sw-heading font-display text-[42px] sm:text-[50px] xl:text-[56px] leading-[0.95] tracking-[1.5px] uppercase text-[#110b0c] dark:text-white">
-                  Selected work
+                  Shipped Products
                   <br />
-                  <span className="text-[#d91428] dark:text-[#e6192e]">&amp; explorations</span>
+                  <span className="text-[#d91428] dark:text-[#e6192e]">&amp; Flagship Apps</span>
                 </h2>
-                <p className="font-heading text-xs sm:text-[13px] leading-[20px] text-zinc-600 dark:text-white/65 max-w-[260px]">
-                  Production React, TypeScript, Spring Boot, and AI platforms shipped for enterprise healthcare and fintech teams.
+                <p className="font-heading text-xs sm:text-[13px] leading-[20px] text-zinc-600 dark:text-white/65 max-w-[270px]">
+                  End-to-end React, TypeScript, Spring Boot, and AI-powered applications engineered and deployed for healthcare, fintech, and enterprise operations.
                 </p>
               </div>
 
