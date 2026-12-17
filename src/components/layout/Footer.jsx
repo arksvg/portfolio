@@ -9,7 +9,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-16 pb-24 border-t border-zinc-900/10 dark:border-white/[0.08] bg-white/75 dark:bg-[#0a0404]/90 backdrop-blur-md text-zinc-600 dark:text-white/65 transition-colors">
+    <footer className="mt-16 pb-4 border-t border-zinc-900/10 dark:border-white/[0.08] bg-white/75 dark:bg-[#0a0404]/90 backdrop-blur-md text-zinc-600 dark:text-white/65 transition-colors">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-zinc-900/10 dark:border-white/[0.08]">
           <div className="space-y-1.5">
