@@ -23,34 +23,35 @@ import { Reveal, staggerContainer, staggerItem, EASE_OUT } from '../components/M
 import { useTheme } from '../context/ThemeContext';
 
 const SHOW_HOME_ACHIEVEMENTS = false;
-const HERO_QUOTE_WORDS =
-  'I engineer scalable web systems & intuitive digital experiences that turn complex ideas into memorable products.'.split(' ');
+const HERO_NAME_FIRST = 'RATNAKUMAR';
+const HERO_NAME_LAST = 'ATHINARAYANAN';
+const HERO_NAME_TOTAL = HERO_NAME_FIRST.length + HERO_NAME_LAST.length;
 
 export default function Home({ onToast, preloaderDone = true }) {
   const navigate = useNavigate();
   const { isDark } = useTheme();
   const [previewAchievement, setPreviewAchievement] = useState(null);
   const [copiedKey, setCopiedKey] = useState(null);
-  const [typedWords, setTypedWords] = useState(0);
+  const [typedChars, setTypedChars] = useState(0);
   const heroStageRef = useRef(null);
   const [heroScale, setHeroScale] = useState(0.72);
 
   useEffect(() => {
     if (!preloaderDone) return;
-    setTypedWords(0);
+    setTypedChars(0);
     let intervalId;
     const startDelay = setTimeout(() => {
-      setTypedWords(1);
+      setTypedChars(1);
       intervalId = setInterval(() => {
-        setTypedWords((prev) => {
-          if (prev >= HERO_QUOTE_WORDS.length) {
+        setTypedChars((prev) => {
+          if (prev >= HERO_NAME_TOTAL) {
             clearInterval(intervalId);
             return prev;
           }
           return prev + 1;
         });
-      }, 110);
-    }, 180);
+      }, 55);
+    }, 150);
 
     return () => {
       clearTimeout(startDelay);
@@ -365,17 +366,34 @@ export default function Home({ onToast, preloaderDone = true }) {
               />
             </motion.div>
 
-            <h1 className="hero-title-txt font-display text-[42px] sm:text-[56px] leading-[0.92] tracking-[1.2px] sm:tracking-[1.8px] text-[#12090a] dark:text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]">
-              <motion.span
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
-                className="block whitespace-nowrap"
-              >
-                RATNAKUMAR
+            <h1 className="hero-title-txt relative font-display text-[42px] sm:text-[56px] leading-[0.92] tracking-[1.2px] sm:tracking-[1.8px] text-[#12090a] dark:text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]">
+              {/* Invisible placeholder reserves 2-line height so layout never shifts while typing */}
+              <span aria-hidden="true" className="block whitespace-nowrap invisible select-none">
+                {HERO_NAME_FIRST}
                 <br />
-                <span className="text-[#d91428] dark:text-white">ATHINARAYANAN</span>
-              </motion.span>
+                {HERO_NAME_LAST}
+              </span>
+              <span className="absolute inset-0 block whitespace-nowrap">
+                {HERO_NAME_FIRST.slice(0, Math.min(typedChars, HERO_NAME_FIRST.length))}
+                {typedChars <= HERO_NAME_FIRST.length && typedChars < HERO_NAME_TOTAL && (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-[3px] h-[0.78em] bg-[#ffd454] align-baseline ml-1 animate-pulse"
+                  />
+                )}
+                <br />
+                <span className="text-[#d91428] dark:text-white">
+                  {typedChars > HERO_NAME_FIRST.length
+                    ? HERO_NAME_LAST.slice(0, typedChars - HERO_NAME_FIRST.length)
+                    : ''}
+                </span>
+                {typedChars > HERO_NAME_FIRST.length && typedChars < HERO_NAME_TOTAL && (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-[3px] h-[0.78em] bg-[#ffd454] align-baseline ml-1 animate-pulse"
+                  />
+                )}
+              </span>
             </h1>
 
             <motion.div
@@ -457,45 +475,26 @@ export default function Home({ onToast, preloaderDone = true }) {
             </div>
           </div>
 
-          {/* 3) MID-RIGHT QUOTE BOX (Word-by-word Typewriter Expansion) */}
-          {typedWords > 0 && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.24, ease: EASE_OUT }}
-              className={`hero-quote-zone w-fit max-w-full mt-6 lg:mt-0 rounded-[13px] p-3.5 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] border transition-colors duration-300 ${
-                isDark
-                  ? 'bg-black/68 border-white/[0.15] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
-                  : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45),inset_0_1px_0_rgba(255,255,255,0.95)]'
+          {/* 3) MID-RIGHT QUOTE BOX (Static) */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT }}
+            className={`hero-quote-zone mt-6 lg:mt-0 rounded-[13px] p-3.5 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] border transition-colors duration-300 ${
+              isDark
+                ? 'bg-black/68 border-white/[0.15] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
+                : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45),inset_0_1px_0_rgba(255,255,255,0.95)]'
+            }`}
+          >
+            <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
+            <p
+              className={`hero-quote-txt font-heading text-[11px] leading-[17px] ${
+                isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
               }`}
             >
-              <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
-              <p
-                className={`hero-quote-txt font-heading text-[11px] leading-[17px] ${
-                  isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
-                }`}
-              >
-                {HERO_QUOTE_WORDS.slice(0, typedWords).map((word, idx) => (
-                  <motion.span
-                    key={`${word}-${idx}`}
-                    initial={{ opacity: 0, y: 2 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.16, ease: EASE_OUT }}
-                    className="inline"
-                  >
-                    {idx > 0 ? ' ' : ''}
-                    {word}
-                  </motion.span>
-                ))}
-                {typedWords < HERO_QUOTE_WORDS.length && (
-                  <span
-                    aria-hidden="true"
-                    className="inline-block w-[2px] h-[0.95em] bg-[#e6192e] align-middle ml-1 animate-pulse"
-                  />
-                )}
-              </p>
-            </motion.div>
-          )}
+              I engineer scalable web systems &amp; intuitive digital experiences that turn complex ideas into memorable products.
+            </p>
+          </motion.div>
 
           {/* 4) RIGHT STATS (3+ YRS, 10+, B.TECH) */}
           <motion.div
