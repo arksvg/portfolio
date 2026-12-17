@@ -12,9 +12,20 @@ export default function Contact({ onToast }) {
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [fallbackMailto, setFallbackMailto] = useState(null);
+  const [composedLinks, setComposedLinks] = useState(null);
+  const [copiedMessage, setCopiedMessage] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+
+  const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY?.trim();
+
+  const buildComposePayload = ({ name, email, subject, message }) => {
+    const mailSubject = subject || `Portfolio Inquiry from ${name}`;
+    const mailBody = `Hi Ratnakumar,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.contact.email)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    const mailtoUrl = `mailto:${profile.contact.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    return { gmailUrl, mailtoUrl, mailSubject, mailBody };
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,14 +41,25 @@ export default function Contact({ onToast }) {
       return;
     }
 
+    const payload = buildComposePayload({ name, email, subject, message });
+
+    // Instant Gmail/Mailto delivery when no Web3Forms API key is configured
+    if (!web3FormsKey) {
+      setComposedLinks(payload);
+      window.open(payload.gmailUrl, '_blank', 'noopener,noreferrer');
+      setSubmitted(true);
+      onToast?.({ message: "Opened Gmail compose with your message." });
+      return;
+    }
+
     setIsSubmitting(true);
-    setFallbackMailto(null);
+    setComposedLinks(null);
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/arksvg@gmail.com", {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: controller.signal,
         headers: {
@@ -45,30 +67,16 @@ export default function Contact({ onToast }) {
           "Accept": "application/json"
         },
         body: JSON.stringify({
+          access_key: web3FormsKey,
           name,
           email,
-          subject: subject || "New Portfolio Message",
-          message,
-          _template: "table",
-          _subject: `New Portfolio Message from ${name}`,
-          _captcha: "false"
+          subject: payload.mailSubject,
+          message
         })
       });
 
-      const rawText = await response.text();
-      let data = {};
-      try {
-        data = rawText ? JSON.parse(rawText) : {};
-      } catch {
-        data = {};
-      }
-
-      const isSuccess =
-        response.ok &&
-        data?.success !== false &&
-        data?.success !== "false";
-
-      if (isSuccess) {
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && data?.success) {
         setSubmitted(true);
         setFormState({ name: '', email: '', subject: '', message: '' });
         onToast?.({ message: "Message sent to Ratnakumar's inbox." });
@@ -76,15 +84,10 @@ export default function Contact({ onToast }) {
         throw new Error(data?.message || `Request failed (${response.status})`);
       }
     } catch (error) {
-      console.error("FormSubmit Error:", error);
-      const mailto = `mailto:${profile.contact.email}?subject=${encodeURIComponent(subject || "Project Inquiry")}&body=${encodeURIComponent(`Hi Ratnakumar,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
-      setFallbackMailto(mailto);
-      onToast?.({
-        message:
-          error?.name === "AbortError"
-            ? "Form service timed out — click 'Open in Email App' below."
-            : "Form service unavailable — click 'Open in Email App' below."
-      });
+      console.error("Web3Forms Error:", error);
+      setComposedLinks(payload);
+      setSubmitted(true);
+      onToast?.({ message: "Relay unavailable — send directly via Gmail or your email app." });
     } finally {
       clearTimeout(timeoutId);
       setIsSubmitting(false);
@@ -140,23 +143,66 @@ export default function Contact({ onToast }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.24, ease: EASE_OUT }}
-                className="p-8 rounded-xl glass-crimson text-center space-y-3"
+                className="p-8 rounded-xl glass-crimson text-center space-y-4"
               >
                 <div className="w-10 h-10 rounded-full bg-[#e6192e]/15 dark:bg-[#e6192e]/20 text-[#d91428] dark:text-[#ffd454] mx-auto flex items-center justify-center">
                   <CheckCircle2 className="w-5 h-5" strokeWidth={1.75} />
                 </div>
                 <h3 className="font-heading font-bold text-base text-zinc-950 dark:text-white">
-                  Message Sent
+                  {composedLinks ? 'Ready to Send' : 'Message Sent'}
                 </h3>
                 <p className="text-xs text-zinc-600 dark:text-zinc-300 max-w-sm mx-auto leading-relaxed">
-                  Thank you for reaching out. Your note has been received and I will reply shortly.
+                  {composedLinks
+                    ? `Your message for ${profile.contact.email} is pre-filled. Choose Gmail, your email app, or copy it below.`
+                    : 'Thank you for reaching out. Your note has been received and I will reply shortly.'}
                 </p>
-                <button
-                  onClick={() => setSubmitted(false)}
-                  className="mt-2 px-4 py-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer"
-                >
-                  Send Another Message
-                </button>
+
+                {composedLinks && (
+                  <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                    <a
+                      href={composedLinks.gmailUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#e6192e] hover:bg-[#ff1e1e] text-white text-xs font-semibold transition-colors shadow-sm"
+                    >
+                      <Mail className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Open in Gmail</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} />
+                    </a>
+                    <a
+                      href={composedLinks.mailtoUrl}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-xs font-medium text-zinc-800 dark:text-zinc-100 transition-colors"
+                    >
+                      <span>Email App</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(composedLinks.mailBody);
+                        setCopiedMessage(true);
+                        setTimeout(() => setCopiedMessage(false), 2000);
+                        onToast?.({ message: "Message copied to clipboard." });
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-xs font-medium text-zinc-800 dark:text-zinc-100 transition-colors cursor-pointer"
+                    >
+                      {copiedMessage ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{copiedMessage ? 'Copied' : 'Copy Message'}</span>
+                    </button>
+                  </div>
+                )}
+
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setComposedLinks(null);
+                    }}
+                    className="mt-1 px-4 py-2 rounded-lg glass-chip hover:border-[#e6192e]/60 text-xs font-medium text-zinc-700 dark:text-zinc-200 transition-colors cursor-pointer"
+                  >
+                    {composedLinks ? 'Edit or Send Another' : 'Send Another Message'}
+                  </button>
+                </div>
               </motion.div>
             ) : (
               <motion.form
@@ -224,21 +270,6 @@ export default function Contact({ onToast }) {
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0a0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
                   />
                 </div>
-
-                {fallbackMailto && (
-                  <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <span className="text-zinc-700 dark:text-zinc-200 leading-snug">
-                      Couldn&apos;t reach the automated mail relay right now. Send directly via your email app:
-                    </span>
-                    <a
-                      href={fallbackMailto}
-                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#e6192e] hover:bg-[#ff1e1e] text-white font-semibold whitespace-nowrap shrink-0 transition-colors"
-                    >
-                      <Mail className="w-3.5 h-3.5" strokeWidth={1.75} />
-                      <span>Open in Email App</span>
-                    </a>
-                  </div>
-                )}
 
                 <motion.button
                   whileHover={{ y: -1 }}
