@@ -245,7 +245,7 @@ export default function Experience() {
 
               return (
                 <Reveal key={company.id}>
-                  <div className="p-6 md:p-7 rounded-2xl space-y-4 glass-surface">
+                  <div className="p-6 md:p-7 rounded-2xl space-y-4 glass-panel">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-4">
                         {company.logo ? (
@@ -484,7 +484,7 @@ export default function Experience() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {educationData.map((edu) => (
             <Reveal key={edu.id} className="h-full">
-              <div className="h-full p-5 sm:p-6 rounded-2xl space-y-3 glass-surface flex flex-col justify-between">
+              <div className="h-full p-5 sm:p-6 rounded-2xl space-y-3 glass-panel flex flex-col justify-between">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3.5 min-w-0 pr-2">
                     {edu.logo && (

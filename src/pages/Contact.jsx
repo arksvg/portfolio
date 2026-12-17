@@ -288,21 +288,15 @@ export default function Contact({ onToast }) {
                 </a>
               </div>
 
-              {/* Location & Availability Block */}
+              {/* Location & Timezone Block */}
               <div className="p-3.5 rounded-xl glass-chip space-y-2 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
-                    <MapPin className="w-3.5 h-3.5 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
-                    <span>{profile.contact.location}</span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Available
-                  </span>
+                <div className="flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
+                  <MapPin className="w-3.5 h-3.5 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
+                  <span>{profile.contact.location}</span>
                 </div>
                 <div className="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
                   <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
-                  <span>IST (UTC {profile.contact.utcOffset}) · Typically replies within 24h</span>
+                  <span>IST (UTC {profile.contact.utcOffset}) · Replies 24/7</span>
                 </div>
               </div>
             </div>
