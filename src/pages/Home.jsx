@@ -23,14 +23,40 @@ import { Reveal, staggerContainer, staggerItem, EASE_OUT } from '../components/M
 import { useTheme } from '../context/ThemeContext';
 
 const SHOW_HOME_ACHIEVEMENTS = false;
+const HERO_QUOTE_WORDS =
+  'I engineer scalable web systems & intuitive digital experiences that turn complex ideas into memorable products.'.split(' ');
 
-export default function Home({ onToast }) {
+export default function Home({ onToast, preloaderDone = true }) {
   const navigate = useNavigate();
   const { isDark } = useTheme();
   const [previewAchievement, setPreviewAchievement] = useState(null);
   const [copiedKey, setCopiedKey] = useState(null);
+  const [typedWords, setTypedWords] = useState(0);
   const heroStageRef = useRef(null);
   const [heroScale, setHeroScale] = useState(0.72);
+
+  useEffect(() => {
+    if (!preloaderDone) return;
+    setTypedWords(0);
+    let intervalId;
+    const startDelay = setTimeout(() => {
+      setTypedWords(1);
+      intervalId = setInterval(() => {
+        setTypedWords((prev) => {
+          if (prev >= HERO_QUOTE_WORDS.length) {
+            clearInterval(intervalId);
+            return prev;
+          }
+          return prev + 1;
+        });
+      }, 110);
+    }, 180);
+
+    return () => {
+      clearTimeout(startDelay);
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, [preloaderDone]);
 
   useEffect(() => {
     const updateHeroScale = () => {
@@ -431,26 +457,45 @@ export default function Home({ onToast }) {
             </div>
           </div>
 
-          {/* 3) MID-RIGHT QUOTE BOX (Near Portrait) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT }}
-            className={`hero-quote-zone mt-6 lg:mt-0 rounded-[13px] p-3.5 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] border transition-colors duration-300 ${
-              isDark
-                ? 'bg-black/68 border-white/[0.15] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
-                : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45),inset_0_1px_0_rgba(255,255,255,0.95)]'
-            }`}
-          >
-            <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
-            <p
-              className={`hero-quote-txt font-heading text-[11px] leading-[17px] ${
-                isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
+          {/* 3) MID-RIGHT QUOTE BOX (Word-by-word Typewriter Expansion) */}
+          {typedWords > 0 && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.24, ease: EASE_OUT }}
+              className={`hero-quote-zone w-fit max-w-full mt-6 lg:mt-0 rounded-[13px] p-3.5 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] border transition-colors duration-300 ${
+                isDark
+                  ? 'bg-black/68 border-white/[0.15] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
+                  : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45),inset_0_1px_0_rgba(255,255,255,0.95)]'
               }`}
             >
-              I engineer scalable web systems &amp; intuitive digital experiences that turn complex ideas into memorable products.
-            </p>
-          </motion.div>
+              <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
+              <p
+                className={`hero-quote-txt font-heading text-[11px] leading-[17px] ${
+                  isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
+                }`}
+              >
+                {HERO_QUOTE_WORDS.slice(0, typedWords).map((word, idx) => (
+                  <motion.span
+                    key={`${word}-${idx}`}
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.16, ease: EASE_OUT }}
+                    className="inline"
+                  >
+                    {idx > 0 ? ' ' : ''}
+                    {word}
+                  </motion.span>
+                ))}
+                {typedWords < HERO_QUOTE_WORDS.length && (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-[2px] h-[0.95em] bg-[#e6192e] align-middle ml-1 animate-pulse"
+                  />
+                )}
+              </p>
+            </motion.div>
+          )}
 
           {/* 4) RIGHT STATS (3+ YRS, 10+, B.TECH) */}
           <motion.div
