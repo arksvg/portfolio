@@ -12,52 +12,81 @@ export default function Contact({ onToast }) {
   const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [fallbackMailto, setFallbackMailto] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formState.name || !formState.email || !formState.message) {
-      onToast({ message: "Please fill in all required fields." });
+    if (isSubmitting) return;
+
+    const name = formState.name.trim();
+    const email = formState.email.trim();
+    const subject = formState.subject.trim();
+    const message = formState.message.trim();
+
+    if (!name || !email || !message) {
+      onToast?.({ message: "Please fill in all required fields." });
       return;
     }
 
     setIsSubmitting(true);
+    setFallbackMailto(null);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8000);
 
     try {
       const response = await fetch("https://formsubmit.co/ajax/arksvg@gmail.com", {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           "Accept": "application/json"
         },
         body: JSON.stringify({
-          name: formState.name,
-          email: formState.email,
-          subject: formState.subject || "New Portfolio Message",
-          message: formState.message,
+          name,
+          email,
+          subject: subject || "New Portfolio Message",
+          message,
           _template: "table",
-          _subject: `New Portfolio Message from ${formState.name}`,
+          _subject: `New Portfolio Message from ${name}`,
           _captcha: "false"
         })
       });
 
-      const data = await response.json();
+      const rawText = await response.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
 
-      if (response.ok) {
+      const isSuccess =
+        response.ok &&
+        data?.success !== false &&
+        data?.success !== "false";
+
+      if (isSuccess) {
         setSubmitted(true);
         setFormState({ name: '', email: '', subject: '', message: '' });
-        onToast({ message: "Message sent to Ratnakumar's inbox." });
+        onToast?.({ message: "Message sent to Ratnakumar's inbox." });
       } else {
-        throw new Error(data.message || "Failed to send message.");
+        throw new Error(data?.message || `Request failed (${response.status})`);
       }
     } catch (error) {
       console.error("FormSubmit Error:", error);
-      onToast({ message: "Opening default mail client as fallback..." });
-      const mailto = `mailto:${profile.contact.email}?subject=${encodeURIComponent(formState.subject || "Project Inquiry")}&body=${encodeURIComponent(`Hi Ratnakumar,\n\nName: ${formState.name}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`)}`;
-      window.open(mailto, '_blank');
-      setSubmitted(true);
+      const mailto = `mailto:${profile.contact.email}?subject=${encodeURIComponent(subject || "Project Inquiry")}&body=${encodeURIComponent(`Hi Ratnakumar,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+      setFallbackMailto(mailto);
+      onToast?.({
+        message:
+          error?.name === "AbortError"
+            ? "Form service timed out — click 'Open in Email App' below."
+            : "Form service unavailable — click 'Open in Email App' below."
+      });
     } finally {
+      clearTimeout(timeoutId);
       setIsSubmitting(false);
     }
   };
@@ -195,6 +224,21 @@ export default function Contact({ onToast }) {
                     className="w-full px-3.5 py-2.5 rounded-lg bg-white/85 dark:bg-[#0a0404]/80 border border-zinc-900/12 dark:border-white/[0.1] text-xs text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:border-[#e6192e] transition-colors"
                   />
                 </div>
+
+                {fallbackMailto && (
+                  <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <span className="text-zinc-700 dark:text-zinc-200 leading-snug">
+                      Couldn&apos;t reach the automated mail relay right now. Send directly via your email app:
+                    </span>
+                    <a
+                      href={fallbackMailto}
+                      className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#e6192e] hover:bg-[#ff1e1e] text-white font-semibold whitespace-nowrap shrink-0 transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5" strokeWidth={1.75} />
+                      <span>Open in Email App</span>
+                    </a>
+                  </div>
+                )}
 
                 <motion.button
                   whileHover={{ y: -1 }}
