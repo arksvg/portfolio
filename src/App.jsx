@@ -10,6 +10,7 @@ import { ThemeProvider } from './context/ThemeContext';
 
 import Home from './pages/Home';
 import Projects from './pages/Projects';
+import ProjectCaseStudy from './pages/ProjectCaseStudy';
 import Experience from './pages/Experience';
 import Achievements from './pages/Achievements';
 import Contact from './pages/Contact';
@@ -17,6 +18,7 @@ import Contact from './pages/Contact';
 export default function App() {
   const [toast, setToast] = useState(null);
   const location = useLocation();
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects/';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -35,13 +37,14 @@ export default function App() {
         <Preloader />
         <div className="min-h-screen bg-[#f7f6f5] dark:bg-[#0a0404] bg-ambient text-[#110b0c] dark:text-white relative flex flex-col justify-between selection:bg-[#e6192e] selection:text-white transition-colors duration-300">
           <div className="relative z-10 flex flex-col min-h-screen justify-between">
-            <Navbar />
+            {!isProjectCaseStudy && <Navbar />}
 
             <main className="flex-1 w-full">
               <AnimatePresence mode="wait">
                 <Routes location={location} key={location.pathname}>
                   <Route path="/" element={<Home onToast={showToast} />} />
                   <Route path="/projects" element={<Projects onToast={showToast} />} />
+                  <Route path="/projects/:id" element={<ProjectCaseStudy />} />
                   <Route path="/design" element={<Projects initialTab="design" onToast={showToast} />} />
                   <Route path="/about" element={<Experience onToast={showToast} />} />
                   <Route path="/experience" element={<Experience onToast={showToast} />} />

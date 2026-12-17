@@ -105,10 +105,10 @@ export default function SelectedWorkSection({ projects, onSelectProject }) {
   return (
     <section
       id="projects"
-      className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20"
+      className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-20"
     >
       <Reveal>
-        <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
+        <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12 lg:mb-14">
           MY LATEST <span className="text-[#d91428] dark:text-[#ff1e1e]">SHIPPED PROJECTS</span>
         </h2>
       </Reveal>

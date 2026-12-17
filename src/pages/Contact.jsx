@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Mail, Phone, Send, Download, Copy, Check,
-  Loader2, CheckCircle2, ArrowUpRight
+  Loader2, CheckCircle2, ArrowUpRight, MapPin, Clock
 } from 'lucide-react';
 import { profile } from '../data/resume';
 import { LinkedInIcon, GitHubIcon, InstagramIcon, WhatsAppIcon, HackerRankIcon } from '../components/Icons';
@@ -90,9 +90,10 @@ export default function Contact({ onToast }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
         {/* Left Col: Contact Form */}
-        <Reveal className="lg:col-span-7 p-6 sm:p-8 rounded-2xl space-y-6 glass-panel">
+        <Reveal className="lg:col-span-7 flex flex-col">
+          <div className="flex-1 p-6 sm:p-8 rounded-2xl space-y-6 glass-panel flex flex-col justify-between">
           <div>
             <h2 className="text-lg font-bold font-heading text-zinc-950 dark:text-white">
               Send a Message
@@ -217,70 +218,96 @@ export default function Contact({ onToast }) {
               </motion.form>
             )}
           </AnimatePresence>
+          </div>
         </Reveal>
 
-        {/* Right Col: Direct Channels & Map */}
-        <Reveal delay={0.08} className="lg:col-span-5 space-y-6">
-          <div className="p-6 rounded-2xl space-y-4 glass-panel">
-            <h3 className="font-heading font-bold text-base text-zinc-950 dark:text-white">
-              Direct Channels
-            </h3>
-
-            <div className="space-y-2.5">
-              {/* Email */}
-              <div className="flex items-center justify-between p-3 rounded-lg glass-chip">
-                <div className="flex items-center gap-3 text-xs text-zinc-800 dark:text-zinc-200 truncate">
-                  <Mail className="w-4 h-4 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
-                  <span className="truncate font-medium">{profile.contact.email}</span>
-                </div>
-                <button
-                  onClick={() => handleCopy(profile.contact.email, 'email')}
-                  className="p-1.5 rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors cursor-pointer"
-                  title="Copy Email"
-                >
-                  {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#d91428] dark:text-[#ffd454]" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />}
-                </button>
+        {/* Right Col: Direct Channels */}
+        <Reveal delay={0.08} className="lg:col-span-5 flex flex-col">
+          <div className="flex-1 p-6 sm:p-8 rounded-2xl glass-panel flex flex-col justify-between gap-6">
+            <div className="space-y-4">
+              <div>
+                <h3 className="font-heading font-bold text-lg text-zinc-950 dark:text-white">
+                  Direct Channels
+                </h3>
+                <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1">
+                  Quick ways to connect, copy contact info, or download my CV.
+                </p>
               </div>
 
-              {/* Phone */}
-              <div className="flex items-center justify-between p-3 rounded-lg glass-chip">
-                <div className="flex items-center gap-3 text-xs text-zinc-800 dark:text-zinc-200 truncate">
-                  <Phone className="w-4 h-4 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
-                  <span className="font-medium">{profile.contact.phone}</span>
+              <div className="space-y-2.5">
+                {/* Email */}
+                <div className="flex items-center justify-between p-3 rounded-lg glass-chip">
+                  <div className="flex items-center gap-3 text-xs text-zinc-800 dark:text-zinc-200 truncate">
+                    <Mail className="w-4 h-4 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
+                    <span className="truncate font-medium">{profile.contact.email}</span>
+                  </div>
+                  <button
+                    onClick={() => handleCopy(profile.contact.email, 'email')}
+                    className="p-1.5 rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors cursor-pointer"
+                    title="Copy Email"
+                  >
+                    {copiedEmail ? <Check className="w-3.5 h-3.5 text-[#d91428] dark:text-[#ffd454]" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                  </button>
                 </div>
-                <button
-                  onClick={() => handleCopy(profile.contact.phone, 'phone')}
-                  className="p-1.5 rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors cursor-pointer"
-                  title="Copy Phone"
+
+                {/* Phone */}
+                <div className="flex items-center justify-between p-3 rounded-lg glass-chip">
+                  <div className="flex items-center gap-3 text-xs text-zinc-800 dark:text-zinc-200 truncate">
+                    <Phone className="w-4 h-4 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
+                    <span className="font-medium">{profile.contact.phone}</span>
+                  </div>
+                  <button
+                    onClick={() => handleCopy(profile.contact.phone, 'phone')}
+                    className="p-1.5 rounded-md hover:bg-black/[0.05] dark:hover:bg-white/[0.06] text-zinc-500 dark:text-zinc-400 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors cursor-pointer"
+                    title="Copy Phone"
+                  >
+                    {copiedPhone ? <Check className="w-3.5 h-3.5 text-[#d91428] dark:text-[#ffd454]" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 pt-1">
+                <a
+                  href={profile.socials.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 py-2.5 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-700 dark:text-zinc-200 hover:text-[#d91428] dark:hover:text-[#ffd454] text-xs font-medium transition-colors"
                 >
-                  {copiedPhone ? <Check className="w-3.5 h-3.5 text-[#d91428] dark:text-[#ffd454]" strokeWidth={1.75} /> : <Copy className="w-3.5 h-3.5" strokeWidth={1.75} />}
-                </button>
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>WhatsApp</span>
+                </a>
+
+                <a
+                  href={profile.socials.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-2 py-2.5 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-700 dark:text-zinc-200 hover:text-[#d91428] dark:hover:text-[#ffd454] text-xs font-medium transition-colors"
+                >
+                  <LinkedInIcon className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+
+              {/* Location & Availability Block */}
+              <div className="p-3.5 rounded-xl glass-chip space-y-2 text-xs">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 font-medium text-zinc-800 dark:text-zinc-200">
+                    <MapPin className="w-3.5 h-3.5 text-[#d91428] dark:text-[#e6192e] shrink-0" strokeWidth={1.75} />
+                    <span>{profile.contact.location}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    Available
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                  <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.75} />
+                  <span>IST (UTC {profile.contact.utcOffset}) · Typically replies within 24h</span>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <a
-                href={profile.socials.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-700 dark:text-zinc-200 hover:text-[#d91428] dark:hover:text-[#ffd454] text-xs font-medium transition-colors"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href={profile.socials.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-2.5 rounded-lg glass-chip hover:border-[#e6192e]/60 text-zinc-700 dark:text-zinc-200 hover:text-[#d91428] dark:hover:text-[#ffd454] text-xs font-medium transition-colors"
-              >
-                <LinkedInIcon className="w-4 h-4" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
-
-            <div className="pt-2 border-t border-zinc-900/10 dark:border-white/[0.07] flex items-center justify-between text-xs">
+            <div className="pt-3 border-t border-zinc-900/10 dark:border-white/[0.07] flex items-center justify-between text-xs">
               <div className="flex items-center gap-1.5">
                 <a
                   href={profile.socials.github}

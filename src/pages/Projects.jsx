@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, SearchX, X } from 'lucide-react';
 import { clientProjects, coreProjects, figmaProjects } from '../data/resume';
@@ -15,17 +15,16 @@ const HIDDEN_CLIENT_PROJECT_IDS = new Set([
   'violinist',
   'sundaram_jewellery'
 ]);
-import ProjectModal from '../components/ProjectModal';
 import useIsMobile from '../hooks/useIsMobile';
 import { PageShell, EASE_OUT } from '../components/Motion';
 
 export default function Projects({ initialTab = 'all' }) {
   const isMobile = useIsMobile();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabParam || initialTab);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedProject, setSelectedProject] = useState(null);
 
   useEffect(() => {
     if (tabParam && ['all', 'client', 'core', 'design'].includes(tabParam)) {
@@ -184,16 +183,18 @@ export default function Projects({ initialTab = 'all' }) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25, ease: EASE_OUT }}
             >
-              <ProjectCard project={proj} onSelect={setSelectedProject} />
+              <ProjectCard
+                project={proj}
+                onSelect={(item) => {
+                  if (item?.id) {
+                    navigate(`/projects/${item.id}`, { state: { from: 'projects' } });
+                  }
+                }}
+              />
             </motion.div>
           ))}
         </motion.div>
       )}
-
-      <ProjectModal
-        item={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </PageShell>
   );
 }

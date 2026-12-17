@@ -1,8 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/resume';
+import { useTheme } from '../context/ThemeContext';
 
 export default function LanyardBadge() {
+  const { isDark } = useTheme();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -36, rotate: -6 }}
@@ -41,24 +44,39 @@ export default function LanyardBadge() {
       </div>
 
       {/* Badge Card */}
-      <div className="relative -mt-1.5 w-[210px] sm:w-[230px] rounded-[16px] p-2 bg-[#161a24]/90 border border-white/20 shadow-[0_24px_50px_rgba(0,0,0,0.85)] backdrop-blur-md">
+      <div
+        className={`relative -mt-1.5 w-[210px] sm:w-[230px] rounded-[16px] p-2 backdrop-blur-md transition-colors duration-300 ${
+          isDark
+            ? 'bg-[#161a24]/90 border border-white/20 shadow-[0_24px_50px_rgba(0,0,0,0.85)]'
+            : 'bg-white/95 border border-white shadow-[0_24px_50px_rgba(0,0,0,0.45)]'
+        }`}
+      >
         {/* Card Slot Cutout */}
-        <div className="mx-auto w-12 h-2 rounded-full bg-[#090404] border border-white/15 mb-2" />
+        <div
+          className={`mx-auto w-12 h-2 rounded-full mb-2 border ${
+            isDark ? 'bg-[#090404] border-white/15' : 'bg-zinc-200 border-zinc-300'
+          }`}
+        />
 
         {/* Inner Graphic Card */}
-        <div className="relative rounded-[11px] overflow-hidden bg-[#0e0405] border border-white/10">
+        <div
+          className={`relative rounded-[11px] overflow-hidden border transition-colors duration-300 ${
+            isDark ? 'bg-[#0e0405] border-white/10' : 'bg-[#fbf9f8] border-zinc-900/10'
+          }`}
+        >
           {/* Crimson Web/Radial Backdrop */}
           <div
             className="relative h-[165px] overflow-hidden"
             style={{
-              background:
-                'radial-gradient(circle at 70% 25%, rgba(230,25,46,0.42), rgba(14,4,5,0.96) 72%)'
+              background: isDark
+                ? 'radial-gradient(circle at 70% 25%, rgba(230,25,46,0.42), rgba(14,4,5,0.96) 72%)'
+                : 'radial-gradient(circle at 72% 28%, rgba(230,25,46,0.18), rgba(248,246,245,0.98) 74%)'
             }}
           >
             {/* Subtle geometric lines */}
             <svg
               aria-hidden="true"
-              className="absolute inset-0 w-full h-full opacity-25"
+              className={`absolute inset-0 w-full h-full ${isDark ? 'opacity-25' : 'opacity-20'}`}
               viewBox="0 0 220 170"
               fill="none"
             >
@@ -68,7 +86,11 @@ export default function LanyardBadge() {
             </svg>
 
             <div className="relative z-10 p-3 flex flex-col justify-between h-full">
-              <div className="text-[7px] font-heading font-semibold tracking-[0.14em] uppercase text-white/75 leading-[1.45] max-w-[80px]">
+              <div
+                className={`text-[7px] font-heading font-semibold tracking-[0.14em] uppercase leading-[1.45] max-w-[80px] ${
+                  isDark ? 'text-white/75' : 'text-zinc-800/80'
+                }`}
+              >
                 Code<br />Builds<br />Better<br />Tomorrows
               </div>
             </div>
@@ -77,20 +99,36 @@ export default function LanyardBadge() {
             <img
               src="/assets/profile_photo_nobg.png"
               alt={profile.name}
-              className="absolute right-[-12px] bottom-0 h-[155px] w-auto object-contain object-bottom drop-shadow-[0_6px_14px_rgba(0,0,0,0.8)]"
+              className={`absolute right-[-12px] bottom-0 h-[155px] w-auto object-contain object-bottom ${
+                isDark ? 'drop-shadow-[0_6px_14px_rgba(0,0,0,0.8)]' : 'drop-shadow-[0_6px_12px_rgba(18,9,10,0.22)]'
+              }`}
             />
           </div>
 
           {/* Card Footer Info */}
-          <div className="relative px-3.5 py-3 bg-gradient-to-br from-[#140708] to-[#0a0404] border-t border-[#e6192e]/50">
+          <div
+            className={`relative px-3.5 py-3 border-t transition-colors duration-300 ${
+              isDark
+                ? 'bg-gradient-to-br from-[#140708] to-[#0a0404] border-[#e6192e]/50'
+                : 'bg-gradient-to-br from-white to-rose-50/60 border-[#e6192e]/35'
+            }`}
+          >
             <div className="flex items-end justify-between gap-2">
               <div>
-                <div className="font-display text-[22px] leading-[0.95] text-white tracking-wide">
+                <div
+                  className={`font-display text-[22px] leading-[0.95] tracking-wide ${
+                    isDark ? 'text-white' : 'text-[#12090a]'
+                  }`}
+                >
                   RATNAKUMAR
                   <br />
                   A.
                 </div>
-                <div className="mt-1 text-[9px] font-heading font-medium text-white/75">
+                <div
+                  className={`mt-1 text-[9px] font-heading font-medium ${
+                    isDark ? 'text-white/75' : 'text-zinc-600'
+                  }`}
+                >
                   Cloud Engineer III • Fullstack
                 </div>
               </div>
@@ -99,8 +137,16 @@ export default function LanyardBadge() {
               </div>
             </div>
 
-            <div className="mt-2.5 pt-2 border-t border-white/10 flex items-center justify-between gap-2">
-              <span className="text-[7px] uppercase tracking-[0.1em] text-white/50 leading-tight">
+            <div
+              className={`mt-2.5 pt-2 border-t flex items-center justify-between gap-2 ${
+                isDark ? 'border-white/10' : 'border-zinc-900/10'
+              }`}
+            >
+              <span
+                className={`text-[7px] uppercase tracking-[0.1em] leading-tight ${
+                  isDark ? 'text-white/50' : 'text-zinc-500'
+                }`}
+              >
                 Engineering Scalable<br />Web &amp; Cloud Systems
               </span>
               <div className="flex flex-col items-end">
@@ -108,11 +154,16 @@ export default function LanyardBadge() {
                 <div
                   className="w-12 h-3.5 opacity-85"
                   style={{
-                    backgroundImage:
-                      'repeating-linear-gradient(90deg, #fff 0px, #fff 1.5px, transparent 1.5px, transparent 3px, #fff 3px, #fff 4px, transparent 4px, transparent 6px)'
+                    backgroundImage: isDark
+                      ? 'repeating-linear-gradient(90deg, #fff 0px, #fff 1.5px, transparent 1.5px, transparent 3px, #fff 3px, #fff 4px, transparent 4px, transparent 6px)'
+                      : 'repeating-linear-gradient(90deg, #12090a 0px, #12090a 1.5px, transparent 1.5px, transparent 3px, #12090a 3px, #12090a 4px, transparent 4px, transparent 6px)'
                   }}
                 />
-                <span className="text-[6.5px] font-mono text-white/55 tracking-widest mt-0.5">
+                <span
+                  className={`text-[6.5px] font-mono tracking-widest mt-0.5 ${
+                    isDark ? 'text-white/55' : 'text-zinc-500'
+                  }`}
+                >
                   ID • 272
                 </span>
               </div>

@@ -9,7 +9,8 @@ import {
   professionalExperience,
   academicExperience,
   educationData,
-  certificationsData
+  certificationsData,
+  profile
 } from '../data/resume';
 import {
   getFormattedPeriod,
@@ -96,18 +97,127 @@ export default function Experience() {
   });
   return (
     <PageShell className="space-y-16 max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-28 pb-16">
-      {/* Page Header */}
-      <div className="space-y-2.5">
+      {/* Top Editorial About Hero */}
+      <Reveal>
+        <section className="space-y-8">
+          <div className="space-y-2.5">
+            <div className="text-[11px] font-semibold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
+              About Me
+            </div>
+            <h1 className="font-display text-4xl sm:text-6xl tracking-[2px] leading-[0.98] text-[#12090a] dark:text-white uppercase">
+              BUILDING FULLSTACK SYSTEMS
+              <br />
+              <span className="text-[#d91428] dark:text-[#e6192e]">THAT SCALE EFFORTLESSLY.</span>
+            </h1>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-[270px_1fr] lg:grid-cols-[300px_1fr] gap-8 lg:gap-12 items-start">
+            {/* Left: Portrait Card + Name/Title */}
+            <div className="space-y-4">
+              <div
+                className="relative aspect-square w-full max-w-[300px] rounded-[20px] overflow-hidden border border-zinc-900/10 dark:border-white/10 shadow-[0_20px_50px_-18px_rgba(18,9,10,0.28)] dark:shadow-[0_20px_50px_-18px_rgba(0,0,0,0.85)]"
+                style={{
+                  background:
+                    'radial-gradient(ellipse 78% 75% at 50% 40%, #9b0b18 0%, #45040a 58%, #130406 100%)'
+                }}
+              >
+                <img
+                  src="/assets/profile_photo_nobg.png"
+                  alt={profile.name}
+                  className="w-full h-full object-cover object-top pt-3"
+                />
+
+                {/* Bottom-Right Frosted Social Pills */}
+                <div className="absolute bottom-3.5 right-3.5 flex items-center gap-2">
+                  <a
+                    href={profile.socials.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                    className="w-8 h-8 rounded-full backdrop-blur-[10px] bg-black/55 hover:bg-[#e6192e] border border-white/20 flex items-center justify-center text-white transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                    </svg>
+                  </a>
+                  <a
+                    href={profile.socials.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                    className="w-8 h-8 rounded-full backdrop-blur-[10px] bg-black/55 hover:bg-[#e6192e] border border-white/20 flex items-center justify-center text-white transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </a>
+                  <a
+                    href={profile.socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub"
+                    className="w-8 h-8 rounded-full backdrop-blur-[10px] bg-black/55 hover:bg-[#e6192e] border border-white/20 flex items-center justify-center text-white transition-colors"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.11.79-.25.79-.56v-2c-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+
+              <div className="space-y-1">
+                <h2 className="font-heading font-bold text-xl sm:text-2xl text-zinc-950 dark:text-[#fafafa]">
+                  Ratnakumar A.
+                </h2>
+                <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-600 dark:text-[#b8b8b8]">
+                  Associate Cloud Engineer III | Fullstack Developer | React &amp; Spring Boot
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Story Philosophy + Signature */}
+            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-[#c6c6c6]">
+              <p>
+                I started my journey building fullstack applications and backend services, exploring interfaces, component architecture, and clean problem-solving. Over the past 3+ years, I&apos;ve worked across healthcare platforms, fintech analytics, and cloud workflows—understanding how every layer connects and works together.
+              </p>
+              <p>
+                With time, my focus shifted from just writing code to crafting clear, responsive user journeys. That&apos;s when I began seeing myself as a product-minded engineer—bridging frontend polish with resilient Java &amp; Spring Boot APIs.
+              </p>
+              <p>
+                Today, I integrate AI workflows like Gemini AI contract parsing and 33-point MediaPipe computer vision into real-world React applications—focusing on how people actually interact, decide, and get work done faster.
+              </p>
+              <p>
+                My goal is to keep growing by combining resilient backend architecture with fast, intuitive frontends—building software that feels reliable, scalable, and genuinely useful.
+              </p>
+
+              {/* Handwritten Crimson Signature */}
+              <div className="pt-2">
+                <img
+                  src="/assets/ratnakumar_signature_red.png"
+                  alt="Ratnakumar A signature"
+                  className="h-9 sm:h-11 w-auto object-contain select-none"
+                  draggable={false}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </Reveal>
+
+      {/* Work & Education Divider Header */}
+      <div className="pt-6 border-t border-zinc-900/10 dark:border-white/[0.08] space-y-2">
         <div className="text-[11px] font-semibold uppercase tracking-widest text-[#b45309] dark:text-[#ffd454]">
-          About Me
+          Career &amp; Credentials
         </div>
-        <h1 className="font-display text-4xl sm:text-6xl tracking-[2px] text-[#12090a] dark:text-white uppercase">
+        <h2 className="font-display text-3xl sm:text-5xl tracking-[2px] text-[#12090a] dark:text-white uppercase">
           {SHOW_ACADEMIC_EXPERIENCE ? (
             <>WORK &amp; ACADEMIC <span className="text-[#d91428] dark:text-[#e6192e]">EXPERIENCE</span></>
           ) : (
             <>WORK &amp; <span className="text-[#d91428] dark:text-[#e6192e]">EDUCATION</span></>
           )}
-        </h1>
+        </h2>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-[#c6c6c6] max-w-2xl leading-relaxed">
           {SHOW_ACADEMIC_EXPERIENCE
             ? 'Engineering progression at NexTurn, education, verified technical credentials, and NSS academic leadership.'

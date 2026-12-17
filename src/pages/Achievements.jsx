@@ -9,6 +9,13 @@ import { achievementsData, publicationsData } from '../data/resume';
 import useIsMobile from '../hooks/useIsMobile';
 import { PageShell, Reveal, EASE_OUT } from '../components/Motion';
 
+const CONTAIN_BLUR_IDS = new Set([
+  'youth_action_hackathon', // #2
+  'mobai_hackathon',        // #4
+  'uyir_hackathon',         // #6
+  'ots_award'               // #7
+]);
+
 export default function Achievements() {
   const isMobile = useIsMobile();
   const [activeCategory, setActiveCategory] = useState('all');
@@ -119,108 +126,132 @@ export default function Achievements() {
         })}
       </div>
 
-      {/* Achievements Grid (3 Cards in a Row matching Projects Pattern) */}
+      {/* Achievements Showcase (Horizontal Editorial Split Cards) */}
       {filteredAchievements.length > 0 && (
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredAchievements.map((item) => (
-            <motion.div
+        <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {filteredAchievements.map((item) => {
+            const useContainBlur = CONTAIN_BLUR_IDS.has(item.id);
+            return (
+            <motion.article
               layout
               key={item.id || item.title}
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               whileHover={{ y: -3 }}
               transition={{ duration: 0.25, ease: EASE_OUT }}
-              className="group relative h-full flex flex-col justify-between rounded-2xl overflow-hidden glass-surface"
+              onClick={() => setPreviewImage(item)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setPreviewImage(item);
+                }
+              }}
+              className="group relative rounded-2xl glass-surface p-4 sm:p-5 flex flex-col sm:flex-row gap-5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#e6192e]/60"
             >
-              {/* Top Image Banner */}
-              <div
-                onClick={() => setPreviewImage(item)}
-                className="relative h-52 flex items-center justify-center overflow-hidden bg-zinc-950/90 cursor-pointer border-b border-zinc-900/10 dark:border-white/[0.07]"
-                title="View details"
-              >
+              {/* Left Framed Photo Thumbnail */}
+              <div className="relative w-full sm:w-44 md:w-48 h-48 sm:h-auto sm:min-h-[184px] shrink-0 rounded-xl overflow-hidden bg-zinc-950 border border-zinc-900/10 dark:border-white/10">
                 {item.image ? (
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
-                  />
+                  useContainBlur ? (
+                    <>
+                      <img
+                        src={item.image}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-md opacity-45 pointer-events-none"
+                        loading="lazy"
+                      />
+                      <div aria-hidden="true" className="absolute inset-0 bg-black/45 pointer-events-none" />
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="relative z-10 w-full h-full object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]"
+                        loading="lazy"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+                    </>
+                  )
                 ) : (
-                  <Trophy className="w-12 h-12 text-[#ffd454] opacity-85" strokeWidth={1.6} />
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
-
-                {(item.date || item.year || item.badge) && (
-                  <div className="absolute top-3 inset-x-3 z-10 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-                    {(item.date || item.year) && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[10.5px] font-medium text-zinc-100 whitespace-nowrap shadow-sm">
-                        {item.date || item.year}
-                      </span>
-                    )}
-                    {item.badge && (
-                      <span className="ml-auto px-2.5 py-0.5 rounded-full bg-[#e6192e] text-white text-[10.5px] font-semibold whitespace-nowrap shadow-[0_4px_16px_rgba(230,25,46,0.45)]">
-                        {item.badge}
-                      </span>
-                    )}
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Trophy className="w-10 h-10 text-[#ffd454] opacity-85" strokeWidth={1.6} />
                   </div>
                 )}
               </div>
 
-              {/* Card Body */}
-              <div onClick={() => setPreviewImage(item)} className="p-6 flex-1 flex flex-col justify-between cursor-pointer">
-                <div>
-                  <h2 className="text-lg font-bold font-heading text-zinc-950 dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors line-clamp-1">
+              {/* Right Editorial Content */}
+              <div className="flex-1 min-w-0 flex flex-col justify-between gap-3">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {item.badge && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#e6192e]/12 dark:bg-[#e6192e]/20 border border-[#e6192e]/30 text-[#d91428] dark:text-[#ffd454] text-[10.5px] font-heading font-bold uppercase tracking-wider">
+                        {item.badge}
+                      </span>
+                    )}
+                    {(item.date || item.year) && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-heading font-semibold text-zinc-500 dark:text-zinc-400 ml-auto">
+                        <Calendar className="w-3 h-3 text-[#d91428] dark:text-[#e6192e]" strokeWidth={1.75} />
+                        {item.date || item.year}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="text-base sm:text-lg font-bold font-heading text-zinc-950 dark:text-white leading-snug group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors">
                     {item.title}
                   </h2>
-                  <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5 line-clamp-1 flex items-center gap-1.5">
-                    <Building2 className="w-3 h-3 shrink-0" strokeWidth={1.75} />
+
+                  <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5 shrink-0 text-zinc-400" strokeWidth={1.75} />
                     <span className="truncate">{item.issuer || item.organization}</span>
                   </p>
 
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300/80 line-clamp-3 pt-0.5">
                     {item.description}
                   </p>
                 </div>
 
-                {/* Footer Row */}
-                <div className="mt-5 pt-3.5 border-t border-zinc-900/[0.08] dark:border-white/[0.07] flex items-center justify-between gap-3">
+                {/* Bottom Action Strip */}
+                <div className="pt-3 border-t border-zinc-900/[0.08] dark:border-white/[0.07] flex items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5 min-w-0">
                     {item.links && item.links.length > 0 ? (
-                      item.links.slice(0, 2).map((lnk, idx) => (
+                      item.links.slice(0, 2).map((lnk, linkIdx) => (
                         <a
-                          key={idx}
+                          key={linkIdx}
                           href={lnk.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 font-medium text-[11px] px-2.5 py-0.5 rounded-md glass-chip text-zinc-700 dark:text-zinc-300 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors"
+                          className="inline-flex items-center gap-1 font-medium text-[11px] px-2.5 py-1 rounded-md glass-chip text-zinc-700 dark:text-zinc-300 hover:text-[#d91428] dark:hover:text-[#ffd454] transition-colors"
                         >
                           <span className="truncate max-w-[115px]">{lnk.label}</span>
                           <ExternalLink className="w-2.5 h-2.5 shrink-0" strokeWidth={1.75} />
                         </a>
                       ))
                     ) : (
-                      <span className="font-medium text-[11px] px-2.5 py-0.5 rounded-md glass-chip text-zinc-700 dark:text-zinc-300">
+                      <span className="font-medium text-[11px] px-2.5 py-1 rounded-md glass-chip text-zinc-700 dark:text-zinc-300 truncate max-w-[180px]">
                         {item.organization || item.issuer}
                       </span>
                     )}
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setPreviewImage(item);
-                    }}
-                    aria-label={`View details for ${item.title}`}
-                    className="w-7 h-7 rounded-full shrink-0 flex items-center justify-center bg-[#110b0c] dark:bg-white/10 group-hover:bg-[#e6192e] hover:bg-[#e6192e] text-white border border-[#110b0c] dark:border-white/15 group-hover:border-[#e6192e] transition-colors cursor-pointer"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
-                  </button>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-zinc-700 dark:text-white/80 group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors shrink-0">
+                    <span>View</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
+                  </span>
                 </div>
               </div>
-            </motion.div>
-          ))}
+            </motion.article>
+            );
+          })}
         </motion.div>
       )}
 

@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Compass, LayoutGrid, Server, Zap, Rocket,
@@ -15,15 +15,34 @@ import {
   certificationsData
 } from '../data/resume';
 import LanyardBadge from '../components/LanyardBadge';
+import RotatingCircleBadge from '../components/RotatingCircleBadge';
 import LifeBeyondWorkBoard from '../components/LifeBeyondWorkBoard';
-import ProjectModal from '../components/ProjectModal';
 import SelectedWorkSection from '../components/SelectedWorkSection';
+import StackUnwrapSection from '../components/StackUnwrapSection';
 import { Reveal, staggerContainer, staggerItem, EASE_OUT } from '../components/Motion';
+import { useTheme } from '../context/ThemeContext';
+
+const SHOW_HOME_ACHIEVEMENTS = false;
 
 export default function Home({ onToast }) {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const navigate = useNavigate();
+  const { isDark } = useTheme();
   const [previewAchievement, setPreviewAchievement] = useState(null);
   const [copiedKey, setCopiedKey] = useState(null);
+  const heroStageRef = useRef(null);
+  const [heroScale, setHeroScale] = useState(0.72);
+
+  useEffect(() => {
+    const updateHeroScale = () => {
+      if (!heroStageRef.current) return;
+      const wScale = heroStageRef.current.clientWidth / 1920;
+      const hScale = window.innerHeight / 1200;
+      setHeroScale(Math.max(0.5, Math.min(wScale, hScale)));
+    };
+    updateHeroScale();
+    window.addEventListener('resize', updateHeroScale);
+    return () => window.removeEventListener('resize', updateHeroScale);
+  }, []);
 
   const handleCopy = (value, label, key) => {
     navigator.clipboard.writeText(value);
@@ -218,13 +237,14 @@ export default function Home({ onToast }) {
       className="w-full overflow-x-clip"
     >
       {/* ================================================================== */}
-      {/* 1. HERO SECTION (Fluid Full-Viewport Cross-Device Framing)         */}
+      {/* 1. HERO SECTION (Proportional Cross-Device Desktop + Current Mobile) */}
       {/* ================================================================== */}
       <section
         id="hero"
-        className="relative w-full min-h-[640px] lg:h-[100svh] lg:min-h-[620px] overflow-hidden"
+        ref={heroStageRef}
+        className="dark hero-stage relative w-full min-h-[640px] lg:min-h-[600px] overflow-hidden bg-[#0a0404] text-white"
       >
-        {/* Dark Mode: Crimson Studio Canvas + Centered Un-Zoomed Suit Portrait */}
+        {/* Dark Mode: Crimson Studio Canvas */}
         <div
           aria-hidden="true"
           className="hidden dark:block absolute inset-0 pointer-events-none"
@@ -233,29 +253,7 @@ export default function Home({ onToast }) {
               'radial-gradient(ellipse 68% 65% at 50% 48%, #6d0407 0%, #360204 50%, #0a0404 100%)'
           }}
         />
-        <div
-          aria-hidden="true"
-          className="hidden dark:lg:flex absolute inset-x-0 bottom-0 top-[6%] justify-center items-end pointer-events-none select-none"
-        >
-          <img
-            src="/assets/figma/hero_suit_bg.jpg"
-            alt=""
-            className="h-full max-h-[860px] w-auto max-w-none object-contain object-bottom"
-            style={{
-              maskImage: 'radial-gradient(ellipse 64% 84% at 50% 56%, black 44%, transparent 86%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 64% 84% at 50% 56%, black 44%, transparent 86%)'
-            }}
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="hidden dark:block absolute inset-x-0 bottom-0 h-24 pointer-events-none"
-          style={{
-            background: 'linear-gradient(180deg, rgba(10,4,4,0) 0%, #0a0404 100%)'
-          }}
-        />
-
-        {/* Light Mode: Crisp Studio Ivory + Architectural Framed Suit Portrait */}
+        {/* Light Mode: Crisp Studio Ivory Base */}
         <div
           aria-hidden="true"
           className="dark:hidden absolute inset-0 pointer-events-none"
@@ -264,51 +262,71 @@ export default function Home({ onToast }) {
               'radial-gradient(ellipse 65% 55% at 50% 42%, rgba(217, 20, 40, 0.055) 0%, rgba(247, 246, 245, 0.75) 55%, #f7f6f5 100%)'
           }}
         />
+
+        {/* Shared Desktop Full Suit Portrait (Both Dark & Light Mode) */}
         <div
           aria-hidden="true"
-          className="dark:hidden pointer-events-none absolute inset-0 opacity-65"
+          className="hero-portrait-desktop hidden lg:flex absolute inset-x-0 justify-center items-end pointer-events-none select-none"
+        >
+          <img
+            src="/assets/figma/hero_suit_bg.jpg"
+            alt={profile.name}
+            className="h-full w-auto max-w-none object-contain object-bottom"
+            style={{
+              maskImage: 'radial-gradient(ellipse 52% 60% at 50% 47%, black 38%, transparent 74%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 52% 60% at 50% 47%, black 38%, transparent 74%)'
+            }}
+          />
+        </div>
+
+        {/* Side & Bottom Edge Fades for Crisp Text Contrast */}
+        <div
+          aria-hidden="true"
+          className="hidden dark:block absolute inset-x-0 bottom-0 h-24 pointer-events-none"
           style={{
-            backgroundImage:
-              'radial-gradient(circle, rgba(17, 11, 12, 0.09) 1px, transparent 1px)',
-            backgroundSize: '26px 26px',
-            maskImage: 'radial-gradient(ellipse 75% 70% at 50% 45%, black 20%, transparent 80%)',
-            WebkitMaskImage: 'radial-gradient(ellipse 75% 70% at 50% 45%, black 20%, transparent 80%)'
+            background: 'linear-gradient(180deg, rgba(10,4,4,0) 0%, #0a0404 100%)'
           }}
         />
-        {/* Light Mode Framing Portrait */}
         <div
           aria-hidden="true"
-          className="dark:hidden hidden lg:flex absolute inset-x-0 bottom-[76px] top-[72px] justify-center items-center pointer-events-none select-none"
-        >
-          <div className="relative w-[clamp(300px,24vw,390px)] h-[min(56vh,460px)] rounded-[26px] p-1.5 bg-white/95 shadow-[0_28px_70px_-14px_rgba(17,11,12,0.22),0_0_0_1px_rgba(17,11,12,0.08)]">
-            <div className="w-full h-full rounded-[20px] overflow-hidden">
-              <img
-                src="/assets/figma/hero_suit_bg.jpg"
-                alt={profile.name}
-                className="w-full h-full object-cover object-[50%_18%]"
-              />
-            </div>
-          </div>
-        </div>
+          className="dark:hidden hidden lg:block absolute inset-y-0 left-0 w-[40%] pointer-events-none"
+          style={{
+            background: 'linear-gradient(90deg, #f7f6f5 42%, rgba(247,246,245,0.85) 72%, rgba(247,246,245,0) 100%)'
+          }}
+        />
         <div
           aria-hidden="true"
-          className="dark:hidden absolute inset-x-0 bottom-0 h-16 pointer-events-none"
+          className="dark:hidden hidden lg:block absolute inset-y-0 right-0 w-[28%] pointer-events-none"
+          style={{
+            background: 'linear-gradient(270deg, #f7f6f5 38%, rgba(247,246,245,0.82) 72%, rgba(247,246,245,0) 100%)'
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="dark:hidden absolute inset-x-0 top-0 h-20 pointer-events-none"
+          style={{
+            background: 'linear-gradient(180deg, rgba(247,246,245,0.92) 0%, rgba(247,246,245,0) 100%)'
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="dark:hidden absolute inset-x-0 bottom-0 h-20 pointer-events-none"
           style={{
             background: 'linear-gradient(180deg, rgba(247,246,245,0) 0%, #f7f6f5 100%)'
           }}
         />
 
         {/* Desktop & Mobile Hero Container */}
-        <div className="relative z-20 w-full max-w-[1520px] mx-auto h-full px-6 sm:px-10 lg:px-[clamp(2rem,3.5vw,3.5rem)] pt-24 pb-24 lg:pt-[70px] lg:pb-[74px] lg:flex lg:items-center">
-          {/* 1) LEFT ZONE: fluid proportions & safe clearance on all laptop screens */}
-          <div className="w-full lg:w-[clamp(340px,33vw,450px)] space-y-3 xl:space-y-4 text-left lg:-mt-4">
+        <div className="hero-container-desktop relative z-20 w-full mx-auto h-full px-6 sm:px-10 pt-24 pb-24">
+          {/* 1) LEFT ZONE */}
+          <div className="hero-left-zone w-full space-y-3 lg:space-y-0 text-left">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: EASE_OUT }}
               className="flex items-center gap-2.5"
             >
-              <span className="font-script text-[28px] sm:text-[32px] lg:text-[clamp(1.75rem,2.2vw,2.25rem)] leading-none text-[#12090a] dark:text-white">
+              <span className="hero-hello-txt font-script text-[28px] sm:text-[32px] leading-none text-[#12090a] dark:text-white">
                 Hello, I&apos;m
               </span>
               <motion.img
@@ -317,19 +335,20 @@ export default function Home({ onToast }) {
                 animate={{ rotate: [0, 14, -8, 12, 0] }}
                 transition={{ repeat: Infinity, repeatDelay: 2.8, duration: 1.1, ease: 'easeInOut' }}
                 style={{ transformOrigin: '70% 80%' }}
-                className="w-7 h-8 xl:w-8 xl:h-9 object-contain"
+                className="hero-wave-img w-7 h-8 object-contain"
               />
             </motion.div>
 
-            <h1 className="font-display text-[38px] sm:text-[50px] lg:text-[clamp(2.5rem,3.6vw,3.55rem)] leading-[0.94] tracking-[1.2px] sm:tracking-[1.8px] text-[#12090a] dark:text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] whitespace-nowrap">
+            <h1 className="hero-title-txt font-display text-[42px] sm:text-[56px] leading-[0.92] tracking-[1.2px] sm:tracking-[1.8px] text-[#12090a] dark:text-white uppercase drop-shadow-[0_2px_10px_rgba(0,0,0,0.08)] dark:drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)]">
               <motion.span
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
-                className="inline-block"
+                className="block whitespace-nowrap"
               >
-                RATNAKUMAR{' '}
-                <span className="text-[#d91428] dark:text-white">A</span>
+                RATNAKUMAR
+                <br />
+                <span className="text-[#d91428] dark:text-white">ATHINARAYANAN</span>
               </motion.span>
             </h1>
 
@@ -337,7 +356,7 @@ export default function Home({ onToast }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18, ease: EASE_OUT }}
-              className="font-heading font-bold text-[#b45309] dark:text-[#ffd454] text-[10.5px] sm:text-[12px] lg:text-[clamp(0.7rem,0.85vw,0.82rem)] tracking-[1.4px] xl:tracking-[1.6px] uppercase leading-[19px] xl:leading-[21px]"
+              className="hero-role-txt font-heading font-bold text-[#b45309] dark:text-[#ffd454] text-[10.5px] sm:text-[12px] tracking-[1.4px] uppercase leading-[19px]"
             >
               <p>Associate Cloud Engineer III</p>
             </motion.div>
@@ -346,12 +365,12 @@ export default function Home({ onToast }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
-              className="font-heading font-normal text-zinc-700 dark:text-[#d4d4d4] text-[12px] sm:text-[13px] lg:text-[clamp(0.76rem,0.9vw,0.85rem)] leading-[19px] xl:leading-[21px] max-w-[420px]"
+              className="hero-summary-txt font-heading font-normal text-zinc-700 dark:text-[#d4d4d4] text-[12px] sm:text-[13px] leading-[19px] max-w-[420px]"
             >
               {profile.summary}
             </motion.p>
 
-            {/* Mobile Portrait Preview (2nd Image) */}
+            {/* Mobile Portrait Preview */}
             <motion.div
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -372,13 +391,13 @@ export default function Home({ onToast }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.32, ease: EASE_OUT }}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="hero-actions-zone flex flex-wrap items-center gap-3 pt-1"
             >
               <motion.a
                 href="#contact"
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="shimmer-btn h-[38px] xl:h-[40px] px-4 xl:px-5 text-white font-heading font-bold text-[10.5px] xl:text-[11px] tracking-[1.2px] uppercase whitespace-nowrap shrink-0"
+                className="hero-cta-pill shimmer-btn h-[38px] px-4 text-white font-heading font-bold text-[10.5px] tracking-[1.2px] uppercase whitespace-nowrap shrink-0"
               >
                 <span>GET IN TOUCH</span>
                 <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
@@ -390,7 +409,7 @@ export default function Home({ onToast }) {
                 rel="noopener noreferrer"
                 whileHover={{ y: -2, scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                className="shimmer-btn h-[38px] xl:h-[40px] px-4 xl:px-5 text-white font-heading font-bold text-[10.5px] xl:text-[11px] tracking-[1.2px] uppercase whitespace-nowrap shrink-0"
+                className="hero-cta-pill shimmer-btn h-[38px] px-4 text-white font-heading font-bold text-[10.5px] tracking-[1.2px] uppercase whitespace-nowrap shrink-0"
               >
                 <span>DOWNLOAD CV</span>
                 <FileDown className="w-3.5 h-3.5" strokeWidth={2} />
@@ -398,38 +417,53 @@ export default function Home({ onToast }) {
             </motion.div>
           </div>
 
-          {/* 2) TOP-RIGHT: Hanging Lanyard ID Card */}
-          <div className="hidden lg:block lg:absolute lg:top-0 lg:right-[clamp(0.75rem,2.4vw,2.25rem)] z-20 pointer-events-none">
-            <div className="scale-[0.60] xl:scale-[0.68] 2xl:scale-[0.75] origin-top-right pointer-events-auto">
+          {/* 2) TOP-RIGHT: Rotating Circle Badge + Hanging Lanyard ID Card */}
+          <div className="hero-badge-zone hidden lg:flex items-center justify-center z-20 pointer-events-none">
+            <RotatingCircleBadge className="w-full h-full" />
+          </div>
+
+          <div className="hero-lanyard-zone hidden lg:block z-20 pointer-events-none">
+            <div
+              className="origin-top-right pointer-events-auto"
+              style={{ transform: `scale(${(heroScale * 1.12).toFixed(4)})` }}
+            >
               <LanyardBadge />
             </div>
           </div>
 
-          {/* 3) MID-RIGHT QUOTE BOX: crisp black box with white text, fluid spacing across Windows & Mac */}
+          {/* 3) MID-RIGHT QUOTE BOX (Near Portrait) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.24, ease: EASE_OUT }}
-            className="mt-6 lg:mt-0 lg:absolute lg:top-[35%] lg:right-[clamp(185px,18vw,275px)] lg:w-[clamp(190px,15.5vw,230px)] rounded-[13px] p-3.5 xl:p-4 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] bg-[#110b0c]/92 dark:bg-black/68 border border-zinc-800/80 dark:border-white/[0.15] shadow-[0_14px_34px_-10px_rgba(17,11,12,0.38),inset_0_1px_0_rgba(255,255,255,0.14)] dark:shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]"
+            className={`hero-quote-zone mt-6 lg:mt-0 rounded-[13px] p-3.5 flex items-start gap-2 backdrop-blur-[18px] backdrop-saturate-[180%] border transition-colors duration-300 ${
+              isDark
+                ? 'bg-black/68 border-white/[0.15] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.14)]'
+                : 'bg-white/92 border-white/85 shadow-[0_16px_38px_-10px_rgba(10,4,4,0.45),inset_0_1px_0_rgba(255,255,255,0.95)]'
+            }`}
           >
             <span className="text-[#e6192e] text-sm leading-none mt-0.5 shrink-0">✦</span>
-            <p className="font-heading text-[11px] xl:text-[12px] leading-[17px] xl:leading-[18.5px] text-white/90 dark:text-white/80">
+            <p
+              className={`hero-quote-txt font-heading text-[11px] leading-[17px] ${
+                isDark ? 'text-white/85' : 'text-zinc-900 font-medium'
+              }`}
+            >
               I engineer scalable web systems &amp; intuitive digital experiences that turn complex ideas into memorable products.
             </p>
           </motion.div>
 
-          {/* 4) BOTTOM-RIGHT: Stacked Vertical 3-Row Gold Stats aligned cleanly above dock clearance */}
+          {/* 4) RIGHT STATS (3+ YRS, 10+, B.TECH) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3, ease: EASE_OUT }}
-            className="relative z-30 mt-6 lg:mt-0 lg:absolute lg:bottom-[max(4.5rem,10vh)] lg:right-[clamp(1rem,2.5vw,2.5rem)] w-full sm:w-[215px] lg:w-[clamp(210px,16.5vw,245px)] space-y-2.5 xl:space-y-3"
+            className="hero-stats-zone relative z-30 mt-6 lg:mt-0 w-full sm:w-[215px] space-y-2.5 lg:space-y-0"
           >
-            <div className="pb-2 xl:pb-2.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
-              <div className="font-display text-[26px] xl:text-[32px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] xl:w-[84px] shrink-0">
+            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
+              <div className="hero-stat-num font-display text-[26px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
                 3+ YRS
               </div>
-              <div className="font-heading font-bold text-[11px] xl:text-[12px] leading-[15.5px]">
+              <div className="hero-stat-copy font-heading font-bold text-[11px] leading-[15.5px]">
                 <div className="text-zinc-900 dark:text-white">NexTurn, India</div>
                 <a
                   href="https://nexturn.com/about-us/#:~:text=Ratnakumar%20A"
@@ -444,20 +478,20 @@ export default function Home({ onToast }) {
               </div>
             </div>
 
-            <div className="pb-2 xl:pb-2.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
-              <div className="font-display text-[26px] xl:text-[32px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] xl:w-[84px] shrink-0">
+            <div className="hero-stat-row pb-2 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
+              <div className="hero-stat-num font-display text-[26px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
                 10+
               </div>
-              <div className="font-heading font-medium text-[11px] xl:text-[12px] leading-[15.5px] text-zinc-700 dark:text-white/90">
+              <div className="hero-stat-copy font-heading font-medium text-[11px] leading-[15.5px] text-zinc-700 dark:text-white/90">
                 Projects shipped to real world.
               </div>
             </div>
 
-            <div className="pb-1.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
-              <div className="font-display text-[24px] xl:text-[28px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] xl:w-[84px] shrink-0">
+            <div className="hero-stat-row pb-1.5 border-b border-zinc-900/15 dark:border-white/15 flex items-center gap-3">
+              <div className="hero-stat-num-sm font-display text-[24px] leading-none text-[#b45309] dark:text-[#ffd454] w-[72px] shrink-0">
                 B.TECH
               </div>
-              <div className="font-heading text-[11px] xl:text-[12px] leading-[15.5px] text-zinc-700 dark:text-white/90">
+              <div className="hero-stat-copy font-heading text-[11px] leading-[15.5px] text-zinc-700 dark:text-white/90">
                 <div className="font-semibold">Information Technology</div>
                 <div className="text-zinc-500 dark:text-white/70 font-medium">8.98 CGPA</div>
               </div>
@@ -469,9 +503,9 @@ export default function Home({ onToast }) {
       {/* ================================================================== */}
       {/* 2. FROM IDEAS TO PRODUCTION                                        */}
       {/* ================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+      <section className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] pt-16 sm:pt-20 lg:pt-24 pb-14 sm:pb-16 lg:pb-20">
         <Reveal>
-          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
+          <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12 lg:mb-14">
             FROM IDEAS <span className="text-[#d91428] dark:text-[#e60000]">TO PRODUCTION</span>
           </h2>
         </Reveal>
@@ -481,7 +515,7 @@ export default function Home({ onToast }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-7 items-stretch"
         >
           {processSteps.map((step) => {
             const Icon = step.icon;
@@ -490,20 +524,19 @@ export default function Home({ onToast }) {
                 key={step.title}
                 variants={staggerItem}
                 whileHover={{ y: -6, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                className="glass-panel rounded-[16px] p-7 min-h-[255px] flex flex-col justify-between"
+                className="glass-panel rounded-[16px] p-6 xl:p-7 h-full min-h-[250px] lg:min-h-[268px] flex flex-col justify-start items-start"
               >
-                <div className="flex items-center text-zinc-800 dark:text-white">
+                <div className="flex items-center justify-center text-zinc-800 dark:text-white shrink-0">
                   <Icon className="w-7 h-7" strokeWidth={1.6} />
                 </div>
 
-                <div className="mt-6 space-y-3">
-                  <h3 className="font-heading font-bold text-[15px] tracking-[1.8px] uppercase text-[#12090a] dark:text-white">
-                    {step.title}
-                  </h3>
-                  <p className="font-heading font-normal text-[14.5px] leading-[23px] text-zinc-600 dark:text-white/65">
-                    {step.desc}
-                  </p>
-                </div>
+                <h3 className="mt-5 font-heading font-bold text-[13.5px] xl:text-[15px] tracking-[1.2px] xl:tracking-[1.6px] uppercase text-[#12090a] dark:text-white leading-snug">
+                  {step.title}
+                </h3>
+
+                <p className="mt-3 font-heading font-normal text-[13.5px] xl:text-[14.5px] leading-[21px] xl:leading-[23px] text-zinc-600 dark:text-white/65">
+                  {step.desc}
+                </p>
               </motion.div>
             );
           })}
@@ -515,19 +548,23 @@ export default function Home({ onToast }) {
       {/* ================================================================== */}
       <SelectedWorkSection
         projects={shippedProjects}
-        onSelectProject={setSelectedProject}
+        onSelectProject={(proj) => {
+          if (proj?.id) {
+            navigate(`/projects/${proj.id}`, { state: { from: 'home' } });
+          }
+        }}
       />
 
       {/* ================================================================== */}
       {/* 4. RATNAKUMAR INTELLIGENCE X ARTIFICIAL INTELLIGENCE               */}
       {/* ================================================================== */}
-      <section id="ai-works" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+      <section id="ai-works" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-20">
         <Reveal>
-          <h2 className="text-center font-display text-[42px] sm:text-[60px] leading-tight tracking-[2px] uppercase text-[#12090a] dark:text-white">
+          <h2 className="w-full text-center font-display text-[36px] sm:text-[52px] xl:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white">
             RATNAKUMAR INTELLIGENCE X <span className="text-[#d91428] dark:text-[#ff1e1e]">ARTIFICIAL INTELLIGENCE</span>
           </h2>
 
-          <p className="mt-6 max-w-5xl mx-auto text-center font-heading text-sm sm:text-[17px] leading-[30px] text-zinc-600 dark:text-[#aba9a9]">
+          <p className="mt-6 w-full max-w-none text-center font-heading text-sm sm:text-[16.5px] lg:text-[17.5px] leading-[28px] lg:leading-[33px] text-zinc-600 dark:text-[#aba9a9]">
             AI integration accelerates engineering velocity, synthesises insights, and expands product possibilities. From automated SOW parsing with Gemini AI and 33-point MediaPipe computer vision in healthcare platforms to structuring React &amp; Spring Boot architectures, AI streamlines my workflow and supports informed decision-making - keeping every solution aligned with user needs and enterprise scale.
           </p>
         </Reveal>
@@ -537,7 +574,7 @@ export default function Home({ onToast }) {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"
+          className="mt-12 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-7 items-stretch"
         >
           {aiPillars.map((pillar) => {
             const Icon = pillar.icon;
@@ -546,22 +583,21 @@ export default function Home({ onToast }) {
                 key={pillar.title}
                 variants={staggerItem}
                 whileHover={{ y: -6, transition: { type: 'spring', stiffness: 320, damping: 22 } }}
-                className="glass-panel rounded-[16px] p-7 min-h-[255px] flex flex-col justify-between"
+                className="glass-panel rounded-[16px] p-6 xl:p-7 h-full min-h-[250px] lg:min-h-[268px] flex flex-col justify-start items-start"
               >
-                <div className="flex items-center text-zinc-800 dark:text-white">
+                <div className="flex items-center justify-center text-zinc-800 dark:text-white shrink-0">
                   <Icon className="w-7 h-7" strokeWidth={1.6} />
                 </div>
 
-                <div className="mt-5 space-y-3">
-                  <h3 className="font-heading font-bold text-[15px] tracking-[1.8px] uppercase text-[#12090a] dark:text-white">
-                    {pillar.title}
-                  </h3>
-                  <ul className="space-y-1.5 font-heading text-[14.5px] leading-[24px] text-zinc-600 dark:text-white/65">
-                    {pillar.bullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                </div>
+                <h3 className="mt-5 font-heading font-bold text-[13.5px] xl:text-[15px] tracking-[1.2px] xl:tracking-[1.6px] uppercase text-[#12090a] dark:text-white leading-snug">
+                  {pillar.title}
+                </h3>
+
+                <ul className="mt-3 list-disc pl-4 space-y-1.5 font-heading text-[13.5px] xl:text-[14.5px] leading-[22px] xl:leading-[24px] text-zinc-600 dark:text-white/65">
+                  {pillar.bullets.map((b) => (
+                    <li key={b}>{b}</li>
+                  ))}
+                </ul>
               </motion.div>
             );
           })}
@@ -569,9 +605,15 @@ export default function Home({ onToast }) {
       </section>
 
       {/* ================================================================== */}
-      {/* 5. KEY ACHIEVEMENTS                                                */}
+      {/* 5. MY STACK - UNWRAPPED                                            */}
       {/* ================================================================== */}
-      <section id="achievements" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-20">
+      <StackUnwrapSection />
+
+      {/* ================================================================== */}
+      {/* 6. KEY ACHIEVEMENTS (Hidden on Home; showcased on /achievements)   */}
+      {/* ================================================================== */}
+      {SHOW_HOME_ACHIEVEMENTS && (
+      <section id="achievements" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-[clamp(3.25rem,4.5vw,5.25rem)]">
         <Reveal>
           <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
             KEY <span className="text-[#d91428] dark:text-[#ff1e1e]">ACHIEVEMENTS</span>
@@ -643,11 +685,12 @@ export default function Home({ onToast }) {
           </Link>
         </Reveal>
       </section>
+      )}
 
       {/* ================================================================== */}
       {/* 6. LIFE BEYOND WORK                                                */}
       {/* ================================================================== */}
-      <section id="beyond-work" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 sm:py-24">
+      <section id="beyond-work" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] py-14 sm:py-16 lg:py-[clamp(3.25rem,4.5vw,5.25rem)]">
         <Reveal>
           <h2 className="text-center font-display text-[44px] sm:text-[60px] leading-none tracking-[2px] uppercase text-[#12090a] dark:text-white mb-12">
             LIFE <span className="text-[#d91428] dark:text-[#ff1e1e]">BEYOND WORK</span>
@@ -660,7 +703,7 @@ export default function Home({ onToast }) {
       {/* ================================================================== */}
       {/* 7. CONTACT CTA CARD                                                */}
       {/* ================================================================== */}
-      <section id="contact" className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pt-10 pb-12">
+      <section id="contact" className="max-w-[1620px] mx-auto px-6 sm:px-10 lg:px-[7.8125vw] pt-10 pb-6">
         <Reveal>
           <div className="glass-panel rounded-[21px] px-6 sm:px-12 lg:px-14 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -697,17 +740,17 @@ export default function Home({ onToast }) {
               <button
                 type="button"
                 onClick={() => handleCopy(profile.contact.email, 'Email', 'email')}
-                className="w-full flex items-center gap-4 text-left group cursor-pointer"
+                className="w-full flex items-center gap-4 text-left group cursor-pointer transition-transform duration-200 hover:translate-x-1"
               >
-                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 group-hover:border-[#e6192e] flex items-center justify-center shrink-0 transition-colors">
+                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 flex items-center justify-center shrink-0">
                   <img src="/assets/figma/contact_email.svg" alt="Email" className="w-5 h-5 invert dark:invert-0" />
                 </span>
-                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors flex items-center gap-2 truncate">
+                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white flex items-center gap-2 truncate">
                   <span className="truncate">{profile.contact.email}</span>
                   {copiedKey === 'email' ? (
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" />
                   ) : (
-                    <Copy className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 shrink-0" />
+                    <Copy className="w-3.5 h-3.5 opacity-40 group-hover:opacity-80 shrink-0 transition-opacity" />
                   )}
                 </span>
               </button>
@@ -716,12 +759,12 @@ export default function Home({ onToast }) {
                 href={profile.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 group"
+                className="flex items-center gap-4 group transition-transform duration-200 hover:translate-x-1"
               >
-                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 group-hover:border-[#e6192e] flex items-center justify-center shrink-0 transition-colors">
+                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 flex items-center justify-center shrink-0">
                   <img src="/assets/figma/contact_insta.svg" alt="Instagram" className="w-5 h-5 invert dark:invert-0" />
                 </span>
-                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors">
+                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white">
                   @arksvg
                 </span>
               </a>
@@ -730,12 +773,12 @@ export default function Home({ onToast }) {
                 href={profile.socials.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 group"
+                className="flex items-center gap-4 group transition-transform duration-200 hover:translate-x-1"
               >
-                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 group-hover:border-[#e6192e] flex items-center justify-center shrink-0 transition-colors">
+                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 flex items-center justify-center shrink-0">
                   <img src="/assets/figma/contact_linkedin.svg" alt="LinkedIn" className="w-5 h-5 invert dark:invert-0" />
                 </span>
-                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors truncate">
+                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white truncate">
                   linkedin.com/in/arksvg
                 </span>
               </a>
@@ -744,12 +787,12 @@ export default function Home({ onToast }) {
                 href={profile.socials.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-4 group"
+                className="flex items-center gap-4 group transition-transform duration-200 hover:translate-x-1"
               >
-                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 group-hover:border-[#e6192e] flex items-center justify-center shrink-0 transition-colors">
+                <span className="w-12 h-12 rounded-full border border-zinc-900/15 dark:border-white/15 flex items-center justify-center shrink-0">
                   <img src="/assets/figma/contact_whatsapp.svg" alt="WhatsApp" className="w-5 h-5 invert dark:invert-0" />
                 </span>
-                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white group-hover:text-[#d91428] dark:group-hover:text-[#ffd454] transition-colors">
+                <span className="font-heading text-base sm:text-[18px] text-[#12090a] dark:text-white">
                   {profile.contact.phone}
                 </span>
               </a>
@@ -769,12 +812,12 @@ export default function Home({ onToast }) {
               <Link
                 to="/about"
                 aria-label="Explore About and Engineering Journey"
-                className="block relative h-[220px] rounded-[13px] bg-[#06112b] border border-zinc-900/15 dark:border-blue-400/20 hover:border-[#ffd454] overflow-hidden group transition-all shadow-lg"
+                className="block relative h-[220px] rounded-[13px] bg-[#06112b] border border-zinc-900/15 dark:border-white/15 overflow-hidden group shadow-lg"
               >
                 <img
                   src="/assets/stage_thinking_portrait.jpg"
                   alt={profile.name}
-                  className="absolute right-0 top-0 h-full w-[78%] object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700"
+                  className="absolute right-0 top-0 h-full w-[78%] object-cover object-[50%_18%]"
                   loading="lazy"
                 />
                 <div
@@ -795,9 +838,9 @@ export default function Home({ onToast }) {
                     </div>
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-white/90 group-hover:text-[#ffd454] transition-colors">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-heading font-bold uppercase tracking-wider text-white/90">
                     <span>Explore Journey</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.2} />
+                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2.2} />
                   </span>
                 </div>
                 {showcasePreviewImage && <span className="sr-only">{showcasePreviewImage}</span>}
@@ -807,12 +850,6 @@ export default function Home({ onToast }) {
           </div>
         </Reveal>
       </section>
-
-      {/* Project Detail Case-Study Modal */}
-      <ProjectModal
-        item={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
 
       {/* Achievement Lightbox Modal */}
       <AnimatePresence>

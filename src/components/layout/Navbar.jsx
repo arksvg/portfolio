@@ -95,8 +95,8 @@ export default function Navbar() {
       <motion.div
         layout
         transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-        className={`pointer-events-auto relative flex items-center justify-between gap-2.5 sm:gap-4 h-[44px] px-2.5 sm:px-3.5 rounded-full backdrop-blur-[22px] backdrop-saturate-[185%] bg-gradient-to-br from-white/75 to-white/45 dark:from-white/[0.1] dark:to-[#120809]/65 border border-white/75 dark:border-white/[0.16] shadow-[0_12px_32px_rgba(18,9,10,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.18)] transition-colors duration-300 ${
-          collapsed ? 'w-[260px] sm:w-[290px]' : 'w-full max-w-[680px]'
+        className={`pointer-events-auto relative flex items-center justify-between gap-3 sm:gap-4 md:gap-5 h-[42px] md:h-[clamp(42px,2.8vw,48px)] px-2.5 sm:px-3.5 rounded-full backdrop-blur-[18px] backdrop-saturate-[160%] bg-white/82 dark:bg-[#828282]/[0.14] hover:bg-white/92 dark:hover:bg-[#828282]/[0.20] border border-zinc-900/10 dark:border-white/[0.14] hover:border-zinc-900/15 dark:hover:border-white/[0.24] shadow-[0_10px_30px_rgba(18,9,10,0.12),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_10px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] transition-colors duration-300 ${
+          collapsed ? 'w-[240px] sm:w-[270px]' : 'w-full md:w-auto'
         }`}
       >
         {/* Left Rounded Portrait Avatar + Name */}
@@ -105,9 +105,9 @@ export default function Navbar() {
           onClick={() => {
             if (location.pathname === '/') scrollToSection('hero');
           }}
-          className="flex items-center gap-2.5 shrink-0 group"
+          className="flex items-center gap-2 shrink-0 group"
         >
-          <div className="relative w-[28px] h-[28px] rounded-full overflow-hidden bg-[#2b080d] shrink-0">
+          <div className="relative w-[26px] h-[26px] md:w-[clamp(24px,1.55vw,28px)] md:h-[clamp(24px,1.55vw,28px)] rounded-full overflow-hidden bg-[#2b080d] shrink-0">
             <img
               src="/assets/header-avatar.png"
               alt={profile.name}
@@ -126,7 +126,7 @@ export default function Navbar() {
 
         {/* Desktop Nav Links */}
         {!collapsed && (
-          <nav className="hidden md:flex items-center gap-4 lg:gap-5">
+          <nav className="hidden md:flex items-center gap-4 lg:gap-6 px-1">
             {navItems.map((item) => {
               const isActive = isItemActive(item);
 
@@ -135,10 +135,10 @@ export default function Navbar() {
                   key={item.label}
                   type="button"
                   onClick={() => handleItemClick(item)}
-                  className={`relative py-1.5 cursor-pointer font-heading text-[11.5px] tracking-[0.05em] uppercase whitespace-nowrap transition-colors ${
+                  className={`relative py-1 cursor-pointer font-heading text-[11px] lg:text-[clamp(11px,0.75vw,13.5px)] tracking-[0.06em] uppercase whitespace-nowrap transition-colors ${
                     isActive
                       ? 'font-bold text-zinc-950 dark:text-white'
-                      : 'font-medium text-zinc-500 dark:text-[#f6f6f6]/65 hover:text-zinc-950 dark:hover:text-white'
+                      : 'font-medium text-zinc-600 dark:text-[#f6f6f6]/70 hover:text-zinc-950 dark:hover:text-white'
                   }`}
                 >
                   <span>{item.label}</span>
